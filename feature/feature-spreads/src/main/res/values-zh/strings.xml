@@ -26,7 +26,7 @@
     <string name="spreads_practice_tip_celtic_cross">使用实体牌组时，充分洗牌并切牌三次。前六张摆成十字（1 覆盖在 2 上，3 在下，4 在左，5 在上，6 在右），其余四张在右侧从下至上排成一列。</string>
     <string name="spreads_practice_tip_horseshoe">洗牌并切牌三次，七张牌自左下至右下排成弧形，顶点位于上方中央。</string>
     <string name="spreads_practice_tip_year_ahead">充分洗牌，从顶部开始顺时针围成一圈摆放 12 张牌（按公历解读时，第 1 月对应 1 月）。</string>
-    <string name="spreads_practice_tip_relationship_5">洗牌时专注当前关系。先横向摆放 1 至 3 号牌（你、联结、对方），再在上方摆放 4 号与 5 号牌作为优势与张力。</string>
+    <string name="spreads_practice_tip_relationship_5">洗牌时专注当前关系。先横向摆放 1 至 3 号牌（你、对方、联结），再在上方摆放 4 号与 5 号牌作为优势与张力。</string>
     <string name="spreads_practice_tip_three_card">洗牌并切牌，按上方顺序从左至右摆放三张牌。</string>
     <string name="spreads_practice_tip_one_card">专注问题缓慢洗牌，切牌后抽取顶牌。</string>
     <string name="spreads_practice_tip_default">洗牌时专注问题，切牌后按上方位置依次摆牌。</string>
