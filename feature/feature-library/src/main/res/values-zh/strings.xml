@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">牌库</string>
+    <string name="library_search_hint">搜索牌面…</string>
+    <string name="library_filter_all">全部</string>
+    <string name="library_filter_major">大阿卡纳</string>
+    <string name="library_filter_wands">权杖</string>
+    <string name="library_filter_cups">圣杯</string>
+    <string name="library_filter_swords">宝剑</string>
+    <string name="library_filter_pentacles">星币</string>
+    <string name="library_loading">正在加载牌组…</string>
+    <string name="library_no_match">未找到匹配的牌面</string>
+    <string name="library_clear_search">清除搜索</string>
+    <string name="card_detail_back">返回</string>
+    <string name="card_detail_loading">加载中…</string>
+    <string name="card_detail_not_found">未找到该牌</string>
+    <string name="card_detail_description">牌面描述</string>
+    <string name="card_detail_upright">正位</string>
+    <string name="card_detail_reversed">逆位</string>
+</resources>

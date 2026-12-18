@@ -1,5 +1,6 @@
 package com.arcana.feature.spreads
 
+import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -23,6 +24,7 @@ import com.arcana.service.ai.local.ModelCatalog
 import com.arcana.service.ai.local.ModelSpec
 import com.arcana.service.ai.local.ModelStore
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,6 +64,7 @@ data class ReadingFlowUiState(
 
 @HiltViewModel
 class ReadingFlowViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val saved: SavedStateHandle,
     private val spreadRepository: SpreadRepository,
     private val cardRepository: CardRepository,
@@ -162,7 +165,7 @@ class ReadingFlowViewModel @Inject constructor(
             val interpreter = interpreterRegistry.activeInterpreter()
             val fellBack = ai.backendType != AiBackendType.RULE_BASED && interpreter.type == AiBackendType.RULE_BASED
             _state.update {
-                it.copy(notice = if (fellBack) "No reading model is installed yet, so this is the cards' own meanings." else null)
+                it.copy(notice = if (fellBack) context.getString(R.string.spreads_notice_no_model) else null)
             }
             val request = InterpretationRequest(
                 spread = spread,

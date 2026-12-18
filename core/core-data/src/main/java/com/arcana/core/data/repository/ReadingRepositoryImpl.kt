@@ -12,8 +12,8 @@ import com.arcana.core.domain.model.ReadingKind
 import com.arcana.core.domain.repository.CardRepository
 import com.arcana.core.domain.repository.ReadingRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -54,11 +54,11 @@ class ReadingRepositoryImpl @Inject constructor(
 ) : ReadingRepository {
 
     override fun observeReadings(): Flow<List<Reading>> =
-        dao.observeReadings().map { readings ->
-            if (readings.isEmpty()) return@map emptyList()
+        combine(dao.observeReadings(), cardRepository.observeAllCards()) { readings, allCards ->
+            if (readings.isEmpty()) return@combine emptyList()
             val ids = readings.map { it.id }
             val drawnByReading = dao.getDrawnCardsForReadings(ids).groupBy { it.readingId }
-            val cards = cardRepository.getAllCards().associateBy { it.id }
+            val cards = allCards.associateBy { it.id }
             readings.map { entity ->
                 entity.toDomain(drawnByReading[entity.id].orEmpty(), cards)
             }

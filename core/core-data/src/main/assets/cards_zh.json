@@ -1,0 +1,2133 @@
+{
+  "schemaVersion": 1,
+  "cards": [
+    {
+      "id": "major_00_fool",
+      "name": "愚者",
+      "arcana": {
+        "type": "major",
+        "number": 0
+      },
+      "keywordsUpright": [
+        "开端",
+        "纯真",
+        "随性",
+        "信心一跃",
+        "自由灵魂"
+      ],
+      "keywordsReversed": [
+        "鲁莽",
+        "天真",
+        "冒险",
+        "愚蠢",
+        "犹豫不决"
+      ],
+      "uprightMeaning": "新篇章正在开启。带着开放的心态面对未知并向前迈步。愚者提醒你，每段重要旅程都始于一次毫无防备的出发。",
+      "reversedMeaning": "犹豫不决，或是未经思索便贸然行动。放慢脚步，看清这次冒险是追求自由，还是逃避现实。三思而后行。",
+      "description": "年轻人走向悬崖边缘，仰望天空，脚边跟着一只小狗。手持白玫瑰，肩扛装有必需品的行囊。",
+      "element": "AIR",
+      "astrology": "天王星",
+      "numerology": "0：无限潜能",
+      "imageRef": "major_00_fool.jpg"
+    },
+    {
+      "id": "major_01_magician",
+      "name": "魔术师",
+      "arcana": {
+        "type": "major",
+        "number": 1
+      },
+      "keywordsUpright": [
+        "显化",
+        "意志力",
+        "技巧",
+        "专注",
+        "足智多谋"
+      ],
+      "keywordsReversed": [
+        "操纵",
+        "潜能未展",
+        "自欺",
+        "诡计"
+      ],
+      "uprightMeaning": "所需条件已经齐备，关键在于将意图落实为行动。魔术师象征把想法变为现实的能力。",
+      "reversedMeaning": "力量被滥用、才华被虚耗，或存在误导与伪装。检视自己是否正在自欺，或受到他人蒙蔽。",
+      "description": "一人立于祭坛前，桌上摆有权杖、圣杯、宝剑与星币，一手指向天空，一手指向大地。",
+      "element": "AIR",
+      "astrology": "水星",
+      "numerology": "1：启始",
+      "imageRef": "major_01_magician.jpg"
+    },
+    {
+      "id": "major_02_high_priestess",
+      "name": "女祭司",
+      "arcana": {
+        "type": "major",
+        "number": 2
+      },
+      "keywordsUpright": [
+        "直觉",
+        "神秘",
+        "潜意识",
+        "内在声音",
+        "智慧"
+      ],
+      "keywordsReversed": [
+        "隐瞒",
+        "忽略直觉",
+        "退缩",
+        "情绪压抑"
+      ],
+      "uprightMeaning": "答案藏在安静之中。留意理性判断之外的直觉感受，事情的真相往往比表面更深。",
+      "reversedMeaning": "与内在直觉失去联系，或刻意回避某个事实。暂时远离喧嚣，让真实情况逐渐显现。",
+      "description": "身着长袍的女祭司端坐在两根石柱之间，脚边是一弯新月，膝上放着律法卷轴，身后垂着石榴帷幕。",
+      "element": "WATER",
+      "astrology": "月亮",
+      "numerology": "2：二元与平衡",
+      "imageRef": "major_02_high_priestess.jpg"
+    },
+    {
+      "id": "major_03_empress",
+      "name": "皇后",
+      "arcana": {
+        "type": "major",
+        "number": 3
+      },
+      "keywordsUpright": [
+        "丰盛",
+        "孕育",
+        "滋养",
+        "创造力",
+        "感官享受"
+      ],
+      "keywordsReversed": [
+        "创作瓶颈",
+        "过度保护",
+        "依赖",
+        "忽略自我"
+      ],
+      "uprightMeaning": "丰沛、从容且贴近当下。你长期投入的事物已接近成熟，可能是一项计划、一段关系，或个人状态的成长。",
+      "reversedMeaning": "关照演变为控制，或完全忽略了照料需求。需要重新平衡对他人的投入与自我照顾。",
+      "description": "头戴王冠的皇后斜倚在麦田中，四周是繁茂森林，手持权杖，身旁靠着刻有金星符号的心形盾牌。",
+      "element": "EARTH",
+      "astrology": "金星",
+      "numerology": "3：创造",
+      "imageRef": "major_03_empress.jpg"
+    },
+    {
+      "id": "major_04_emperor",
+      "name": "皇帝",
+      "arcana": {
+        "type": "major",
+        "number": 4
+      },
+      "keywordsUpright": [
+        "权威",
+        "秩序",
+        "稳定",
+        "领导力",
+        "自律"
+      ],
+      "keywordsReversed": [
+        "支配",
+        "僵化",
+        "专制",
+        "缺乏自律"
+      ],
+      "uprightMeaning": "秩序带来安定。明确边界与规则，在结构中稳步推进。皇帝提供让事物长久发展的根基。",
+      "reversedMeaning": "规则固化成束缚，或原有基础出现松动。需要审视控制方式是否已经过头。",
+      "description": "蓄须国王端坐在饰有羊头的石座上，一手持生命之符，一手握宝球，身后是冷峻的山脉。",
+      "element": "FIRE",
+      "astrology": "白羊座",
+      "numerology": "4：根基",
+      "imageRef": "major_04_emperor.jpg"
+    },
+    {
+      "id": "major_05_hierophant",
+      "name": "教皇",
+      "arcana": {
+        "type": "major",
+        "number": 5
+      },
+      "keywordsUpright": [
+        "传统",
+        "精神指引",
+        "规范",
+        "制度",
+        "教导"
+      ],
+      "keywordsReversed": [
+        "叛逆",
+        "突破常规",
+        "质疑传统",
+        "个人信念"
+      ],
+      "uprightMeaning": "成熟的方法与传统仍有价值。可以寻求导师意见、学习既有体系，或通过稳定仪式安顿自身。",
+      "reversedMeaning": "既有规则已不再适用。可以尝试走自己的路，但需清楚自己放弃了什么。",
+      "description": "长袍教皇抬手赐福，手持三重十字权杖，两名信徒跪于两根石柱之间。",
+      "element": "EARTH",
+      "astrology": "金牛座",
+      "numerology": "5：教导与调和",
+      "imageRef": "major_05_hierophant.jpg"
+    },
+    {
+      "id": "major_06_lovers",
+      "name": "恋人",
+      "arcana": {
+        "type": "major",
+        "number": 6
+      },
+      "keywordsUpright": [
+        "爱",
+        "和谐",
+        "关系",
+        "价值观契合",
+        "抉择"
+      ],
+      "keywordsReversed": [
+        "失和",
+        "失衡",
+        "错位",
+        "犹豫不决"
+      ],
+      "uprightMeaning": "象征互补与契合，可能涉及感情、合作或内在信念。一个需要明确核心价值观的选择正在临近。",
+      "reversedMeaning": "关系出现分歧，或价值观冲突导致左右为难。需要正面回应这个选择。",
+      "description": "赤裸男女立于云端浮现的天使面前，一人身后是生命之树，另一人身后是知识之树。",
+      "element": "AIR",
+      "astrology": "双子座",
+      "numerology": "6：结合与抉择",
+      "imageRef": "major_06_lovers.jpg"
+    },
+    {
+      "id": "major_07_chariot",
+      "name": "战车",
+      "arcana": {
+        "type": "major",
+        "number": 7
+      },
+      "keywordsUpright": [
+        "决心",
+        "意志力",
+        "胜利",
+        "掌控",
+        "方向"
+      ],
+      "keywordsReversed": [
+        "失去方向",
+        "自我怀疑",
+        "急躁好斗",
+        "失控"
+      ],
+      "uprightMeaning": "明确目标后，对立的力量也能形成合力。保持专注与自律，稳步推进即可取得进展。",
+      "reversedMeaning": "方向模糊，或过度依赖强硬手段推进。先停下来确认目标，再继续行动。",
+      "description": "身披铠甲的驾车者站在石制战车中，星空华盖下由一黑一白两只狮身人面像牵引。",
+      "element": "WATER",
+      "astrology": "巨蟹座",
+      "numerology": "7：驾驭对立",
+      "imageRef": "major_07_chariot.jpg"
+    },
+    {
+      "id": "major_08_strength",
+      "name": "力量",
+      "arcana": {
+        "type": "major",
+        "number": 8
+      },
+      "keywordsUpright": [
+        "勇气",
+        "慈悲",
+        "内在力量",
+        "耐心",
+        "自律"
+      ],
+      "keywordsReversed": [
+        "自我怀疑",
+        "软弱",
+        "情绪失控",
+        "缺乏自信"
+      ],
+      "uprightMeaning": "真正的力量并不靠强压。面对棘手局面，以耐心、克制和稳定的心态应对，往往更有成效。",
+      "reversedMeaning": "恐惧与冲动占了上风。你试图压制的本能并非敌人，试着理解它传递的信号。",
+      "description": "神情宁静的女子轻柔合上狮子的下颌，头顶悬浮着无限符号。",
+      "element": "FIRE",
+      "astrology": "狮子座",
+      "numerology": "8：力量与平衡",
+      "imageRef": "major_08_strength.jpg"
+    },
+    {
+      "id": "major_09_hermit",
+      "name": "隐士",
+      "arcana": {
+        "type": "major",
+        "number": 9
+      },
+      "keywordsUpright": [
+        "内省",
+        "独处",
+        "内在指引",
+        "探索灵魂",
+        "智慧"
+      ],
+      "keywordsReversed": [
+        "孤立",
+        "孤独",
+        "退缩",
+        "排斥"
+      ],
+      "uprightMeaning": "适当抽离外界干扰。此刻需要的答案来自自身沉淀与思考，独处有助于理清方向。",
+      "reversedMeaning": "独处已经演变为孤立。停留在个人思绪里太久，适当向外界敞开会有帮助。",
+      "description": "身着长袍的老者立于雪山之巅，手提一盏内含六芒星的灯。",
+      "element": "EARTH",
+      "astrology": "处女座",
+      "numerology": "9：完满与智慧",
+      "imageRef": "major_09_hermit.jpg"
+    },
+    {
+      "id": "major_10_wheel",
+      "name": "命运之轮",
+      "arcana": {
+        "type": "major",
+        "number": 10
+      },
+      "keywordsUpright": [
+        "命运",
+        "周期",
+        "转折点",
+        "好运",
+        "宿命"
+      ],
+      "keywordsReversed": [
+        "运势低迷",
+        "抗拒变化",
+        "延误",
+        "周期中断"
+      ],
+      "uprightMeaning": "局势正处于转换期。顺境与低谷都会更替，当下处境不会永久不变，顺势调整更为明智。",
+      "reversedMeaning": "试图对抗不可避免的变化。周期转换已经开始，强行抗拒只会增加消耗。",
+      "description": "巨大的轮盘悬于空中，四周环绕牛、狮、鹰、天使四种生翼生物，轮顶端坐一只狮身人面像。",
+      "element": "FIRE",
+      "astrology": "木星",
+      "numerology": "10：周期完成",
+      "imageRef": "major_10_wheel.jpg"
+    },
+    {
+      "id": "major_11_justice",
+      "name": "正义",
+      "arcana": {
+        "type": "major",
+        "number": 11
+      },
+      "keywordsUpright": [
+        "公平",
+        "真相",
+        "因果",
+        "法则",
+        "担当"
+      ],
+      "keywordsReversed": [
+        "不公",
+        "不诚实",
+        "逃避责任",
+        "偏颇"
+      ],
+      "uprightMeaning": "事实与因果正在显现。过去的决定会带来相应结果，保持诚实与客观是最佳应对方式。",
+      "reversedMeaning": "局势存在失衡或逃避现象。需要核查责任归属，避免对事实视而不见。",
+      "description": "头戴王冠的人物端坐于两根石柱之间，一手举剑，一手提天平。",
+      "element": "AIR",
+      "astrology": "天秤座",
+      "numerology": "11：平衡与裁决",
+      "imageRef": "major_11_justice.jpg"
+    },
+    {
+      "id": "major_12_hanged_man",
+      "name": "倒吊人",
+      "arcana": {
+        "type": "major",
+        "number": 12
+      },
+      "keywordsUpright": [
+        "臣服",
+        "新视角",
+        "暂停",
+        "放下",
+        "牺牲"
+      ],
+      "keywordsReversed": [
+        "拖延",
+        "犹豫",
+        "无效牺牲",
+        "抗拒"
+      ],
+      "uprightMeaning": "暂缓推进反而更有收获。换一个角度看问题，放下无法掌控的部分，新的理解会出现。",
+      "reversedMeaning": "停滞感明显，却未从暂停中获得启发。需要看清问题所在，或果断调整方向。",
+      "description": "一人单脚倒吊在 T 字形树干上，双手背于身后，头周散发微光。",
+      "element": "WATER",
+      "astrology": "海王星",
+      "numerology": "12：暂停与倒转",
+      "imageRef": "major_12_hanged_man.jpg"
+    },
+    {
+      "id": "major_13_death",
+      "name": "死神",
+      "arcana": {
+        "type": "major",
+        "number": 13
+      },
+      "keywordsUpright": [
+        "蜕变",
+        "结束",
+        "过渡",
+        "释放",
+        "重生"
+      ],
+      "keywordsReversed": [
+        "抗拒改变",
+        "停滞",
+        "畏惧结束",
+        "过渡受阻"
+      ],
+      "uprightMeaning": "旧事物正在收尾，为新事物腾出空间。这很少指代肉体死亡，通常意味旧的自己、某个阶段或执念的结束。学会放手。",
+      "reversedMeaning": "仍在紧抓已经结束的事物。无论是否愿意，告别都在发生。试着接受并向前看。",
+      "description": "黑甲骷髅骑士骑白马行进在落日下，手举白玫瑰旗帜，脚下有人倒地。",
+      "element": "WATER",
+      "astrology": "天蝎座",
+      "numerology": "13：蜕变",
+      "imageRef": "major_13_death.jpg"
+    },
+    {
+      "id": "major_14_temperance",
+      "name": "节制",
+      "arcana": {
+        "type": "major",
+        "number": 14
+      },
+      "keywordsUpright": [
+        "平衡",
+        "克制",
+        "耐心",
+        "融合",
+        "调和"
+      ],
+      "keywordsReversed": [
+        "失衡",
+        "过度",
+        "急躁",
+        "不和谐"
+      ],
+      "uprightMeaning": "循序渐进地调和各方因素。耐心磨合能带来单一极端无法实现的结果。",
+      "reversedMeaning": "投入比例失衡，或推进过于急躁。需要放慢节奏，重新校准尺度。",
+      "description": "有翼天使在两只圣杯间倾倒清水，一脚踏陆地，一脚浸溪流，身后小径通向山巅王冠。",
+      "element": "FIRE",
+      "astrology": "射手座",
+      "numerology": "14：整合",
+      "imageRef": "major_14_temperance.jpg"
+    },
+    {
+      "id": "major_15_devil",
+      "name": "恶魔",
+      "arcana": {
+        "type": "major",
+        "number": 15
+      },
+      "keywordsUpright": [
+        "束缚",
+        "成瘾",
+        "阴影自我",
+        "物质主义",
+        "执念"
+      ],
+      "keywordsReversed": [
+        "释放",
+        "重获主动",
+        "挣脱",
+        "觉察"
+      ],
+      "uprightMeaning": "看似难以挣脱的困境，往往存在主动放下的空间。直面自己的欲望、惯性或执念。",
+      "reversedMeaning": "正在逐步摆脱旧有束缚，主动权开始回归。不要忽视已经取得的进展。",
+      "description": "生角带翼的恶魔蹲在黑座上，脚下赤裸男女颈套铁链，但锁链宽松可自行滑脱。",
+      "element": "EARTH",
+      "astrology": "摩羯座",
+      "numerology": "15：束缚与阴影",
+      "imageRef": "major_15_devil.jpg"
+    },
+    {
+      "id": "major_16_tower",
+      "name": "高塔",
+      "arcana": {
+        "type": "major",
+        "number": 16
+      },
+      "keywordsUpright": [
+        "剧变",
+        "动荡",
+        "启示",
+        "崩塌",
+        "觉醒"
+      ],
+      "keywordsReversed": [
+        "避开危机",
+        "畏惧改变",
+        "拖延必然"
+      ],
+      "uprightMeaning": "建立在虚假前提上的结构正在崩塌。过程剧烈且突然，但留存下来的才是真实。",
+      "reversedMeaning": "仍在勉强维持摇摇欲坠的局面。变化难以回避，提前正视能减少损失。",
+      "description": "石塔被闪电击中，塔顶王冠坠落，两个人影从窗口跌入夜空。",
+      "element": "FIRE",
+      "astrology": "火星",
+      "numerology": "16：骤变",
+      "imageRef": "major_16_tower.jpg"
+    },
+    {
+      "id": "major_17_star",
+      "name": "星星",
+      "arcana": {
+        "type": "major",
+        "number": 17
+      },
+      "keywordsUpright": [
+        "希望",
+        "新生",
+        "灵感",
+        "宁静",
+        "指引"
+      ],
+      "keywordsReversed": [
+        "消沉",
+        "缺乏信念",
+        "断联",
+        "气馁"
+      ],
+      "uprightMeaning": "动荡过后趋于平静。恢复正在悄悄进行，即使暂未看到明显结果，也值得保持信心。",
+      "reversedMeaning": "容易陷入悲观，难以看见前路希望。暂停自我消耗，重新找回关注的方向。",
+      "description": "赤裸女子跪于池畔，用两只水瓶分别向大地和水池倒水，头顶一颗大星与七颗小星。",
+      "element": "AIR",
+      "astrology": "水瓶座",
+      "numerology": "17：希望与疗愈",
+      "imageRef": "major_17_star.jpg"
+    },
+    {
+      "id": "major_18_moon",
+      "name": "月亮",
+      "arcana": {
+        "type": "major",
+        "number": 18
+      },
+      "keywordsUpright": [
+        "幻象",
+        "直觉",
+        "梦境",
+        "恐惧",
+        "潜意识"
+      ],
+      "keywordsReversed": [
+        "真相显露",
+        "释怀恐惧",
+        "恢复清明",
+        "直面潜意识"
+      ],
+      "uprightMeaning": "眼见未必为实。信息尚不明确时，多留意身体与直觉的反应，留出观察时间。",
+      "reversedMeaning": "迷雾开始消散，原先被放大的担忧正在恢复原貌，判断力逐步清晰。",
+      "description": "满月照耀双塔间的蜿蜒小路，一狼一狗仰望吠叫，一只小龙虾从水池爬出。",
+      "element": "WATER",
+      "astrology": "双鱼座",
+      "numerology": "18：幻象与梦境",
+      "imageRef": "major_18_moon.jpg"
+    },
+    {
+      "id": "major_19_sun",
+      "name": "太阳",
+      "arcana": {
+        "type": "major",
+        "number": 19
+      },
+      "keywordsUpright": [
+        "喜悦",
+        "活力",
+        "成功",
+        "清明",
+        "温暖"
+      ],
+      "keywordsReversed": [
+        "暂时受挫",
+        "精力不足",
+        "喜悦受阻",
+        "成功延迟"
+      ],
+      "uprightMeaning": "局面明朗积极，付出得到了实实在在的回报。坦然接纳这份顺利与温暖。",
+      "reversedMeaning": "整体向好，但暂时受到小阻碍或低迷情绪影响。保持节奏，状况会逐步改善。",
+      "description": "赤裸孩童骑白马行于灿烂阳光下，石墙后盛开着向日葵。",
+      "element": "FIRE",
+      "astrology": "太阳",
+      "numerology": "19：活力与光明",
+      "imageRef": "major_19_sun.jpg"
+    },
+    {
+      "id": "major_20_judgement",
+      "name": "审判",
+      "arcana": {
+        "type": "major",
+        "number": 20
+      },
+      "keywordsUpright": [
+        "觉醒",
+        "清算",
+        "重生",
+        "召唤",
+        "宽恕"
+      ],
+      "keywordsReversed": [
+        "自我怀疑",
+        "回避召唤",
+        "过度自责",
+        "拒绝释怀"
+      ],
+      "uprightMeaning": "到了回顾过去并做出回应的时刻。旧阶段即将翻篇，是时候迈向新的生活位置。",
+      "reversedMeaning": "虽已察觉改变的必要却仍旧退缩，或因过于苛责自己而停滞。适当放下对过往的执着。",
+      "description": "天使在云端吹响号角，下方死者从棺木起身，双臂朝声音方向高举。",
+      "element": "FIRE",
+      "astrology": "冥王星",
+      "numerology": "20：清算与重生",
+      "imageRef": "major_20_judgement.jpg"
+    },
+    {
+      "id": "major_21_world",
+      "name": "世界",
+      "arcana": {
+        "type": "major",
+        "number": 21
+      },
+      "keywordsUpright": [
+        "完满",
+        "完整",
+        "成就感",
+        "整合",
+        "达成"
+      ],
+      "keywordsReversed": [
+        "未完成",
+        "缺乏收尾",
+        "急于求成",
+        "缺失环节"
+      ],
+      "uprightMeaning": "一段完整周期已顺利收官，各方面的经验与自我面向达成整合。确认成果后再开启下一程。",
+      "reversedMeaning": "接近终点但仍遗留关键环节。暂缓草率结项，把最后部分处理妥当。",
+      "description": "披着紫纱的舞者悬浮于月桂花环中，双手各持魔杖，四角环绕四种生翼生物。",
+      "element": "EARTH",
+      "astrology": "土星",
+      "numerology": "21：完满与整合",
+      "imageRef": "major_21_world.jpg"
+    },
+    {
+      "id": "wands_01_ace",
+      "name": "权杖王牌",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "ACE"
+      },
+      "keywordsUpright": [
+        "灵感",
+        "火花",
+        "新起点",
+        "创造能量"
+      ],
+      "keywordsReversed": [
+        "延误",
+        "缺乏动力",
+        "错失时机"
+      ],
+      "uprightMeaning": "新的创意或行动冲动正在出现。不必过度推敲，先给这个念头起步的空间。",
+      "reversedMeaning": "动力难以维持。可能是时机尚早，也可能是隐约察觉到方案仍有不足。",
+      "description": "一只手从云端伸出，握着一根正在发芽并带绿叶的木杖。",
+      "element": "FIRE",
+      "astrology": "纯火元素",
+      "numerology": "1：开端",
+      "imageRef": "wands_01_ace.jpg"
+    },
+    {
+      "id": "wands_02",
+      "name": "权杖二",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "TWO"
+      },
+      "keywordsUpright": [
+        "规划",
+        "远见",
+        "未来",
+        "自主权"
+      ],
+      "keywordsReversed": [
+        "畏惧未知",
+        "过于保守",
+        "犹豫不决"
+      ],
+      "uprightMeaning": "已取得初步立足点，视野正在打开。适合着眼更广阔的目标，制定后续计划。",
+      "reversedMeaning": "看清了方向却迟迟不肯出发。需要找出让你停留在原地的顾虑。",
+      "description": "红衣男子站在城墙上，手托地球仪远望大海，身旁立着两根权杖。",
+      "element": "FIRE",
+      "astrology": "火星在白羊座",
+      "numerology": "2：抉择",
+      "imageRef": "wands_02.jpg"
+    },
+    {
+      "id": "wands_03",
+      "name": "权杖三",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "THREE"
+      },
+      "keywordsUpright": [
+        "扩张",
+        "远见",
+        "贸易",
+        "领导力"
+      ],
+      "keywordsReversed": [
+        "延误",
+        "缺乏远见",
+        "外部阻碍"
+      ],
+      "uprightMeaning": "前期投入已经启动并初见成效。现阶段适合保持观察，做好迎接成果的准备。",
+      "reversedMeaning": "进展不如预期或回报延迟，需要重新核查原有的计划与假设。",
+      "description": "一人立于悬崖边，周围竖着三根高大权杖，远眺海面上的航船。",
+      "element": "FIRE",
+      "astrology": "太阳在白羊座",
+      "numerology": "3：成长",
+      "imageRef": "wands_03.jpg"
+    },
+    {
+      "id": "wands_04",
+      "name": "权杖四",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "FOUR"
+      },
+      "keywordsUpright": [
+        "庆典",
+        "归家",
+        "和谐",
+        "里程碑"
+      ],
+      "keywordsReversed": [
+        "庆典推迟",
+        "内部不稳",
+        "过渡"
+      ],
+      "uprightMeaning": "抵达阶段性里程碑，值得停下肯定成果。当前环境相对安定融洽。",
+      "reversedMeaning": "计划中的庆祝可能推迟，或内部气氛略显紧张，但问题尚可修复。",
+      "description": "四根权杖撑起鲜花拱棚，两人在棚下手持花束起舞，远处是城堡。",
+      "element": "FIRE",
+      "astrology": "金星在白羊座",
+      "numerology": "4：稳定",
+      "imageRef": "wands_04.jpg"
+    },
+    {
+      "id": "wands_05",
+      "name": "权杖五",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "FIVE"
+      },
+      "keywordsUpright": [
+        "竞争",
+        "冲突",
+        "分歧",
+        "混战"
+      ],
+      "keywordsReversed": [
+        "和解",
+        "合作",
+        "回避冲突"
+      ],
+      "uprightMeaning": "各方意见不一，沟通容易陷入拉锯。适当参与可激发活力，过度卷入则消耗精力。",
+      "reversedMeaning": "争执开始平息，各方逐渐找到共识，或你已选择退出无谓的摩擦。",
+      "description": "五名青年挥舞权杖模拟混战，彼此僵持不下。",
+      "element": "FIRE",
+      "astrology": "土星在狮子座",
+      "numerology": "5：动荡与争斗",
+      "imageRef": "wands_05.jpg"
+    },
+    {
+      "id": "wands_06",
+      "name": "权杖六",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "SIX"
+      },
+      "keywordsUpright": [
+        "胜利",
+        "认可",
+        "公开成功",
+        "自豪"
+      ],
+      "keywordsReversed": [
+        "自负",
+        "失利",
+        "私下挣扎"
+      ],
+      "uprightMeaning": "扎实努力获得了公开认可。外界赞誉值得肯定，但长久满足仍源于自身判断。",
+      "reversedMeaning": "未能获得预期肯定，或外部评价显得空洞。留意自己真正追求的目标。",
+      "description": "头戴月桂花环的骑士骑白马前行，权杖挂着花环，身后跟着凯旋人群。",
+      "element": "FIRE",
+      "astrology": "木星在狮子座",
+      "numerology": "6：和谐与胜利",
+      "imageRef": "wands_06.jpg"
+    },
+    {
+      "id": "wands_07",
+      "name": "权杖七",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "SEVEN"
+      },
+      "keywordsUpright": [
+        "防卫",
+        "坚持",
+        "坚守立场",
+        "挑战"
+      ],
+      "keywordsReversed": [
+        "不堪重负",
+        "放弃",
+        "退让"
+      ],
+      "uprightMeaning": "外部挑战真实存在，但你的立场同样站得住脚。稳住阵脚即可守住优势。",
+      "reversedMeaning": "持续防守带来明显疲惫，成本正在上升。需要重新权衡哪些部分值得坚持。",
+      "description": "一人立于山坡高处，抵挡下方伸来的六根权杖。",
+      "element": "FIRE",
+      "astrology": "火星在狮子座",
+      "numerology": "7：挑战",
+      "imageRef": "wands_07.jpg"
+    },
+    {
+      "id": "wands_08",
+      "name": "权杖八",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "EIGHT"
+      },
+      "keywordsUpright": [
+        "迅速行动",
+        "推进",
+        "消息",
+        "势头"
+      ],
+      "keywordsReversed": [
+        "延误",
+        "精力分散",
+        "停滞"
+      ],
+      "uprightMeaning": "事务推进加快，可能伴随新消息、出行或突破进展。趁势把握当前窗口。",
+      "reversedMeaning": "原本顺利的节奏放缓，容易出现沟通错位或信息遗漏。暂缓急推，先理清细节。",
+      "description": "八根权杖平行排列，斜飞过晴朗天空。",
+      "element": "FIRE",
+      "astrology": "水星在射手座",
+      "numerology": "8：迅速移动",
+      "imageRef": "wands_08.jpg"
+    },
+    {
+      "id": "wands_09",
+      "name": "权杖九",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "NINE"
+      },
+      "keywordsUpright": [
+        "韧性",
+        "坚守",
+        "戒备",
+        "近在咫尺"
+      ],
+      "keywordsReversed": [
+        "多疑",
+        "倦怠",
+        "临近放弃"
+      ],
+      "uprightMeaning": "经历消耗后依然站稳脚跟。距离目标已经不远，保持稳健再坚持一程。",
+      "reversedMeaning": "过度防备导致把盟友视为对手。对值得信任的人，可适当放松戒心。",
+      "description": "头缠绷带的人倚靠权杖，身后整齐立着八根如篱笆般的权杖。",
+      "element": "FIRE",
+      "astrology": "月亮在射手座",
+      "numerology": "9：坚忍",
+      "imageRef": "wands_09.jpg"
+    },
+    {
+      "id": "wands_10",
+      "name": "权杖十",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "TEN"
+      },
+      "keywordsUpright": [
+        "重担",
+        "责任",
+        "过度劳累",
+        "接近完成"
+      ],
+      "keywordsReversed": [
+        "卸下重担",
+        "分担委托",
+        "倦怠"
+      ],
+      "uprightMeaning": "承担了超出预期的负荷。虽已接近终点，仍需在透支前合理卸载或分配任务。",
+      "reversedMeaning": "即将主动放下部分责任，或已因过载难以维系。无论如何，重压正在松动。",
+      "description": "一人弯腰抱着十根权杖艰难走向城镇，视线被重物遮挡。",
+      "element": "FIRE",
+      "astrology": "土星在射手座",
+      "numerology": "10：火元素完满",
+      "imageRef": "wands_10.jpg"
+    },
+    {
+      "id": "wands_page",
+      "name": "权杖侍从",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "PAGE"
+      },
+      "keywordsUpright": [
+        "热情",
+        "探索",
+        "自由灵魂",
+        "好消息"
+      ],
+      "keywordsReversed": [
+        "想法分散",
+        "光说不做",
+        "消息延迟"
+      ],
+      "uprightMeaning": "带着好奇与干劲面对新想法。现阶段重在尝试，不必过早要求成熟定型。",
+      "reversedMeaning": "开端过多但缺乏持续执行，或面对承诺多于行动的对象。",
+      "description": "身穿花纹短袍的青年站在沙漠中，仰视手中发芽的木杖。",
+      "element": "FIRE",
+      "astrology": "火中之土",
+      "numerology": "侍从：学徒与信使",
+      "imageRef": "wands_page.jpg"
+    },
+    {
+      "id": "wands_knight",
+      "name": "权杖骑士",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "KNIGHT"
+      },
+      "keywordsUpright": [
+        "冒险",
+        "冲动",
+        "热情",
+        "果敢"
+      ],
+      "keywordsReversed": [
+        "鲁莽",
+        "倦怠",
+        "挫败"
+      ],
+      "uprightMeaning": "行动力强且敢于突破，适合在窗口期果断推进，但需留意控制节奏。",
+      "reversedMeaning": "推进过猛容易失控，或热情骤减后失去后续方向。",
+      "description": "身着火焰纹铠甲的骑士策马跃过沙漠，手持发芽权杖。",
+      "element": "FIRE",
+      "astrology": "火中之风",
+      "numerology": "骑士：追寻",
+      "imageRef": "wands_knight.jpg"
+    },
+    {
+      "id": "wands_queen",
+      "name": "权杖王后",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "QUEEN"
+      },
+      "keywordsUpright": [
+        "自信",
+        "温暖",
+        "感召力",
+        "勇气"
+      ],
+      "keywordsReversed": [
+        "嫉妒",
+        "不安",
+        "渴求关注"
+      ],
+      "uprightMeaning": "坦率、鲜活且自信，能以自身状态带动局面。适合发挥主导力与感染力。",
+      "reversedMeaning": "光芒流于表演，或内在不安转化为对周围的控制欲。",
+      "description": "王后端坐于饰有狮子的石座上，手持向日葵，脚边蹲着一只黑猫。",
+      "element": "FIRE",
+      "astrology": "火中之水",
+      "numerology": "王后：化身",
+      "imageRef": "wands_queen.jpg"
+    },
+    {
+      "id": "wands_king",
+      "name": "权杖国王",
+      "arcana": {
+        "type": "minor",
+        "suit": "WANDS",
+        "rank": "KING"
+      },
+      "keywordsUpright": [
+        "领导力",
+        "远见",
+        "开创精神",
+        "权威"
+      ],
+      "keywordsReversed": [
+        "独断",
+        "冲动决策",
+        "自我中心"
+      ],
+      "uprightMeaning": "具备清晰的远见与号召力，善于凝聚团队朝目标前行。适合承担引领角色。",
+      "reversedMeaning": "忽视反馈容易导致专断，或让个人好恶凌驾于清醒判断之上。",
+      "description": "头戴王冠的国王端坐于饰有狮子与火蜥蜴的王座上，手持发芽权杖。",
+      "element": "FIRE",
+      "astrology": "火中之火",
+      "numerology": "国王：精通",
+      "imageRef": "wands_king.jpg"
+    },
+    {
+      "id": "cups_01_ace",
+      "name": "圣杯王牌",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "ACE"
+      },
+      "keywordsUpright": [
+        "新情感",
+        "爱",
+        "慈悲",
+        "创造力"
+      ],
+      "keywordsReversed": [
+        "情绪堵塞",
+        "需要自爱",
+        "不堪重负"
+      ],
+      "uprightMeaning": "新的情感、善意或灵感正在涌入，保持开放以接纳这段正向流动。",
+      "reversedMeaning": "过往伤痛、防备或恐惧阻碍了情绪流通。需要留意内在真实需求。",
+      "description": "一只手从云端托出圣杯，清水满溢，衔着圣饼的白鸽俯冲而下。",
+      "element": "WATER",
+      "astrology": "纯水元素",
+      "numerology": "1：开端",
+      "imageRef": "cups_01_ace.jpg"
+    },
+    {
+      "id": "cups_02",
+      "name": "圣杯二",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "TWO"
+      },
+      "keywordsUpright": [
+        "伴侣关系",
+        "相互吸引",
+        "联结",
+        "和谐"
+      ],
+      "keywordsReversed": [
+        "失衡",
+        "信任受损",
+        "沟通不畅"
+      ],
+      "uprightMeaning": "平等且融洽的双向关系，无论感情还是合作都互动顺畅，值得珍惜与维护。",
+      "reversedMeaning": "付出与回报出现失衡，一方投入过多而另一方回应不足。",
+      "description": "两人在带翼狮头与双蛇杖徽记下彼此举杯。",
+      "element": "WATER",
+      "astrology": "金星在巨蟹座",
+      "numerology": "2：配对",
+      "imageRef": "cups_02.jpg"
+    },
+    {
+      "id": "cups_03",
+      "name": "圣杯三",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "THREE"
+      },
+      "keywordsUpright": [
+        "友谊",
+        "庆祝",
+        "社群",
+        "欢聚"
+      ],
+      "keywordsReversed": [
+        "放纵",
+        "流言",
+        "群体疏离"
+      ],
+      "uprightMeaning": "身处彼此理解的圈子与好友之中，适合分享喜悦并巩固支持网络。",
+      "reversedMeaning": "表面热闹却暗生摩擦，可能面临流言、过度消耗或孤立感。",
+      "description": "三名女子围圈起舞，高举圣杯，脚边堆着瓜果。",
+      "element": "WATER",
+      "astrology": "水星在巨蟹座",
+      "numerology": "3：喜悦与社群",
+      "imageRef": "cups_03.jpg"
+    },
+    {
+      "id": "cups_04",
+      "name": "圣杯四",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "FOUR"
+      },
+      "keywordsUpright": [
+        "冷漠",
+        "不满",
+        "反思",
+        "错失邀约"
+      ],
+      "keywordsReversed": [
+        "重燃兴趣",
+        "接纳",
+        "敞开"
+      ],
+      "uprightMeaning": "注意力停留在现有不满上，可能忽略了眼前新出现的选择。不妨抬头观察。",
+      "reversedMeaning": "倦怠感开始消退，愿意重新接纳外界联系与新的可能。",
+      "description": "一人双臂交叉坐于树下，低头凝视三只圣杯，未察觉云端递来的第四只。",
+      "element": "WATER",
+      "astrology": "月亮在巨蟹座",
+      "numerology": "4：停滞",
+      "imageRef": "cups_04.jpg"
+    },
+    {
+      "id": "cups_05",
+      "name": "圣杯五",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "FIVE"
+      },
+      "keywordsUpright": [
+        "失落",
+        "悲伤",
+        "遗憾",
+        "尚存之物"
+      ],
+      "keywordsReversed": [
+        "接纳",
+        "向前看",
+        "宽恕"
+      ],
+      "uprightMeaning": "损失固然令人难过，但并非一无所有。适度哀悼后，留意身后依然完好的部分。",
+      "reversedMeaning": "悲伤逐步减轻，开始看见尚存资源并学会与过往和解。",
+      "description": "披斗篷者低头看着三只打翻的圣杯，身后仍立着两只，远处是河流与桥梁。",
+      "element": "WATER",
+      "astrology": "火星在天蝎座",
+      "numerology": "5：失落",
+      "imageRef": "cups_05.jpg"
+    },
+    {
+      "id": "cups_06",
+      "name": "圣杯六",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "SIX"
+      },
+      "keywordsUpright": [
+        "怀旧",
+        "童年",
+        "纯真",
+        "善意"
+      ],
+      "keywordsReversed": [
+        "沉溺过去",
+        "成长",
+        "向前看"
+      ],
+      "uprightMeaning": "过往记忆、旧友或单纯的善意重新回到视野，带来温和的慰藉。",
+      "reversedMeaning": "过度留恋过去限制了当下行动，或者你已不再需要旧日的心理依托。",
+      "description": "阳光庭院里，大孩童将插满鲜花的圣杯递给更小的孩童。",
+      "element": "WATER",
+      "astrology": "太阳在天蝎座",
+      "numerology": "6：善意与记忆",
+      "imageRef": "cups_06.jpg"
+    },
+    {
+      "id": "cups_07",
+      "name": "圣杯七",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "SEVEN"
+      },
+      "keywordsUpright": [
+        "选择",
+        "幻想",
+        "一厢情愿",
+        "幻象"
+      ],
+      "keywordsReversed": [
+        "清醒",
+        "决断",
+        "面对现实"
+      ],
+      "uprightMeaning": "选项看似诱人，但多半夹杂不切实际的想象。待情况更明朗后再做决定。",
+      "reversedMeaning": "虚幻滤镜逐渐褪去，能够更清醒地区分现实机会与空想。",
+      "description": "一人的剪影凝视浮于云端的七只圣杯，杯中各现面孔、巨蛇、城堡与王冠等幻象。",
+      "element": "WATER",
+      "astrology": "金星在天蝎座",
+      "numerology": "7：幻象与选择",
+      "imageRef": "cups_07.jpg"
+    },
+    {
+      "id": "cups_08",
+      "name": "圣杯八",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "EIGHT"
+      },
+      "keywordsUpright": [
+        "离开",
+        "追寻深度",
+        "幻灭",
+        "探索"
+      ],
+      "keywordsReversed": [
+        "畏惧离开",
+        "折返",
+        "将就"
+      ],
+      "uprightMeaning": "现有事物已无法满足内在需求，平静转身去寻找更有意义的方向。",
+      "reversedMeaning": "在离开与留守之间反复犹豫。需要坦诚判断是不舍还是怯懦。",
+      "description": "披斗篷者在冷清月光下，背向整齐堆叠的八只圣杯走远。",
+      "element": "WATER",
+      "astrology": "土星在双鱼座",
+      "numerology": "8：离开",
+      "imageRef": "cups_08.jpg"
+    },
+    {
+      "id": "cups_09",
+      "name": "圣杯九",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "NINE"
+      },
+      "keywordsUpright": [
+        "满足",
+        "心愿达成",
+        "惬意",
+        "享乐"
+      ],
+      "keywordsReversed": [
+        "自满",
+        "表面快乐",
+        "愿望落空"
+      ],
+      "uprightMeaning": "期待已久的目标得以实现，可以坦然享受当前的成果与满足感。",
+      "reversedMeaning": "外在获得并未带来预期充实，或满足感流于表面，需要再往深处探寻。",
+      "description": "神情满足的男子双臂交叉而坐，身后弧形排列着九只圣杯。",
+      "element": "WATER",
+      "astrology": "木星在双鱼座",
+      "numerology": "9：心愿",
+      "imageRef": "cups_09.jpg"
+    },
+    {
+      "id": "cups_10",
+      "name": "圣杯十",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "TEN"
+      },
+      "keywordsUpright": [
+        "家庭和谐",
+        "长久幸福",
+        "圆满",
+        "家园"
+      ],
+      "keywordsReversed": [
+        "家庭裂痕",
+        "疏离",
+        "表里不一"
+      ],
+      "uprightMeaning": "稳定且踏实的幸福感，家庭或亲密关系和谐融洽，值得珍惜。",
+      "reversedMeaning": "外在表象与真实状态存在落差，内部矛盾需要坦诚沟通与修补。",
+      "description": "伴侣带着两个孩子站在由十只圣杯组成的彩虹下，远处可见小屋。",
+      "element": "WATER",
+      "astrology": "火星在双鱼座",
+      "numerology": "10：水元素完满",
+      "imageRef": "cups_10.jpg"
+    },
+    {
+      "id": "cups_page",
+      "name": "圣杯侍从",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "PAGE"
+      },
+      "keywordsUpright": [
+        "梦幻",
+        "创作灵感",
+        "温柔消息",
+        "直觉"
+      ],
+      "keywordsReversed": [
+        "情绪不成熟",
+        "创作瓶颈",
+        "喜怒无常"
+      ],
+      "uprightMeaning": "可能出现温和的消息、灵感冲动或细腻情绪，适合留出空间体察。",
+      "reversedMeaning": "情绪表达受阻，或容易陷入闷气与不必要的敏感。",
+      "description": "身穿碎花长袍的青年站在海边，惊讶看着杯中探出的小鱼。",
+      "element": "WATER",
+      "astrology": "水中之土",
+      "numerology": "侍从：讯息",
+      "imageRef": "cups_page.jpg"
+    },
+    {
+      "id": "cups_knight",
+      "name": "圣杯骑士",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "KNIGHT"
+      },
+      "keywordsUpright": [
+        "浪漫",
+        "魅力",
+        "跟随内心",
+        "邀约"
+      ],
+      "keywordsReversed": [
+        "情绪化",
+        "不切实际",
+        "失望"
+      ],
+      "uprightMeaning": "一份发自内心的提议、邀约或善意表达，可以真诚接纳。",
+      "reversedMeaning": "言语动听但缺乏落地行动，需避免沉溺在过度理想化的想象里。",
+      "description": "戴羽翼头盔的骑士骑着白马，向前稳稳托着圣杯。",
+      "element": "WATER",
+      "astrology": "水中之风",
+      "numerology": "骑士：追寻",
+      "imageRef": "cups_knight.jpg"
+    },
+    {
+      "id": "cups_queen",
+      "name": "圣杯王后",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "QUEEN"
+      },
+      "keywordsUpright": [
+        "共情",
+        "直觉",
+        "情感稳定",
+        "慈悲"
+      ],
+      "keywordsReversed": [
+        "过度付出",
+        "情绪泛滥",
+        "自我牺牲"
+      ],
+      "uprightMeaning": "善于倾听并承接他人情绪，同时不失自我边界。兼顾温柔与清醒。",
+      "reversedMeaning": "共情过度导致自身消耗，或有人以情绪作为施加影响的手段。",
+      "description": "王后端坐于海边王座，凝视手中精致的带盖圣杯。",
+      "element": "WATER",
+      "astrology": "水中之水",
+      "numerology": "王后：化身",
+      "imageRef": "cups_queen.jpg"
+    },
+    {
+      "id": "cups_king",
+      "name": "圣杯国王",
+      "arcana": {
+        "type": "minor",
+        "suit": "CUPS",
+        "rank": "KING"
+      },
+      "keywordsUpright": [
+        "情绪平衡",
+        "智慧",
+        "圆融",
+        "沉稳"
+      ],
+      "keywordsReversed": [
+        "压抑情绪",
+        "操纵",
+        "喜怒难测"
+      ],
+      "uprightMeaning": "即使面对复杂情绪与波动局面，也能保持理性与沉稳，妥善应对。",
+      "reversedMeaning": "表面平静但内心翻涌，长期压抑情绪带来的代价正在显现。",
+      "description": "头戴王冠的国王端坐于波涛中的石座上，手持圣杯与权杖。",
+      "element": "WATER",
+      "astrology": "水中之火",
+      "numerology": "国王：精通",
+      "imageRef": "cups_king.jpg"
+    },
+    {
+      "id": "swords_01_ace",
+      "name": "宝剑王牌",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "ACE"
+      },
+      "keywordsUpright": [
+        "清明",
+        "突破",
+        "真相",
+        "思维聚焦"
+      ],
+      "keywordsReversed": [
+        "困惑",
+        "刺耳真相",
+        "言语伤人"
+      ],
+      "uprightMeaning": "清晰思路劈开迷雾，核心真相一目了然。适合果断判断与坦诚沟通。",
+      "reversedMeaning": "言辞过于锋利容易伤人，或真实情况尚未完全看清。",
+      "description": "一只手从云端伸出，竖握一柄剑尖戴着花环与王冠的宝剑。",
+      "element": "AIR",
+      "astrology": "纯风元素",
+      "numerology": "1：开端",
+      "imageRef": "swords_01_ace.jpg"
+    },
+    {
+      "id": "swords_02",
+      "name": "宝剑二",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "TWO"
+      },
+      "keywordsUpright": [
+        "僵局",
+        "犹豫不决",
+        "蒙蔽感知",
+        "被迫选择"
+      ],
+      "keywordsReversed": [
+        "真相显露",
+        "做出决定",
+        "摘下眼罩"
+      ],
+      "uprightMeaning": "通过回避信息来推迟抉择。继续防御已无益处，需要面对事实。",
+      "reversedMeaning": "回避结束，关键信息清晰可见，是时候做出决定。",
+      "description": "蒙眼女子胸前交叉握剑而坐，身后平静海面上挂着弯月。",
+      "element": "AIR",
+      "astrology": "月亮在天秤座",
+      "numerology": "2：二元",
+      "imageRef": "swords_02.jpg"
+    },
+    {
+      "id": "swords_03",
+      "name": "宝剑三",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "THREE"
+      },
+      "keywordsUpright": [
+        "心碎",
+        "悲伤",
+        "痛苦真相",
+        "背叛"
+      ],
+      "keywordsReversed": [
+        "疗愈",
+        "宽恕",
+        "走出伤痛"
+      ],
+      "uprightMeaning": "直接且剧烈的伤痛。允许自己真实面对情绪，但不必长期沉溺其中。",
+      "reversedMeaning": "伤口开始愈合，逐步具备释怀与原谅的条件。",
+      "description": "三把宝剑刺穿悬于灰色雨云前的心脏。",
+      "element": "AIR",
+      "astrology": "土星在天秤座",
+      "numerology": "3：悲伤",
+      "imageRef": "swords_03.jpg"
+    },
+    {
+      "id": "swords_04",
+      "name": "宝剑四",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "FOUR"
+      },
+      "keywordsUpright": [
+        "休息",
+        "恢复",
+        "沉思",
+        "退隐"
+      ],
+      "keywordsReversed": [
+        "坐立不安",
+        "倦怠",
+        "被迫重启"
+      ],
+      "uprightMeaning": "需要暂停并充分休整。暂时的休息有助于恢复判断力与后续效率。",
+      "reversedMeaning": "难以真正放松，或被迫在未恢复时重启行动。留意休息时的焦虑来源。",
+      "description": "骑士静卧石墓之上，墙上挂有三把宝剑，墓下放着一把。",
+      "element": "AIR",
+      "astrology": "木星在天秤座",
+      "numerology": "4：休整",
+      "imageRef": "swords_04.jpg"
+    },
+    {
+      "id": "swords_05",
+      "name": "宝剑五",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "FIVE"
+      },
+      "keywordsUpright": [
+        "冲突",
+        "惨胜",
+        "紧张",
+        "苦涩胜利"
+      ],
+      "keywordsReversed": [
+        "和解",
+        "放下怨恨",
+        "妥协"
+      ],
+      "uprightMeaning": "即便赢下争执，也可能付出破坏关系的代价。需要衡量胜负是否值得。",
+      "reversedMeaning": "从无益的争斗中抽身，更倾向通过沟通修补关系而非一味争对错。",
+      "description": "一人神情得意地收集倒地宝剑，阴云下两名落败者转身走远。",
+      "element": "AIR",
+      "astrology": "金星在水瓶座",
+      "numerology": "5：不和",
+      "imageRef": "swords_05.jpg"
+    },
+    {
+      "id": "swords_06",
+      "name": "宝剑六",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "SIX"
+      },
+      "keywordsUpright": [
+        "过渡",
+        "离开",
+        "趋于平静",
+        "摆渡"
+      ],
+      "keywordsReversed": [
+        "未竟之事",
+        "困于过去",
+        "过渡艰难"
+      ],
+      "uprightMeaning": "正在平稳驶离动荡阶段。前方未必立刻明朗，但局势已趋于缓和。",
+      "reversedMeaning": "仍受未解决的问题牵绊，导致过渡进展缓慢。",
+      "description": "船夫撑船载着披斗篷的大人与孩童驶过平静水面，船头插着六把宝剑。",
+      "element": "AIR",
+      "astrology": "水星在水瓶座",
+      "numerology": "6：过渡",
+      "imageRef": "swords_06.jpg"
+    },
+    {
+      "id": "swords_07",
+      "name": "宝剑七",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "SEVEN"
+      },
+      "keywordsUpright": [
+        "隐秘",
+        "策略",
+        "回避正面",
+        "投机"
+      ],
+      "keywordsReversed": [
+        "坦白",
+        "曝光",
+        "面对现实"
+      ],
+      "uprightMeaning": "倾向采取绕行或隐蔽方式达成目的。有时算作策略，但也伴随信任风险。",
+      "reversedMeaning": "隐瞒的事物正在暴露，主动坦诚比继续遮掩更稳妥。",
+      "description": "一人怀抱五把宝剑悄悄离开营地，身后地上留有两把。",
+      "element": "AIR",
+      "astrology": "月亮在水瓶座",
+      "numerology": "7：策略",
+      "imageRef": "swords_07.jpg"
+    },
+    {
+      "id": "swords_08",
+      "name": "宝剑八",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "EIGHT"
+      },
+      "keywordsUpright": [
+        "限制",
+        "自我设限",
+        "受困感",
+        "被动心态"
+      ],
+      "keywordsReversed": [
+        "脱困",
+        "接纳自我",
+        "新视角"
+      ],
+      "uprightMeaning": "虽感处处受限，但束缚大多来自固化认知。换个思路即可找到出路。",
+      "reversedMeaning": "限制感正在减弱，开始看清此前忽略的可行选项。",
+      "description": "被绑且蒙眼的女子立于沼泽中，四周泥地插着八把宝剑。",
+      "element": "AIR",
+      "astrology": "木星在双子座",
+      "numerology": "8：受限",
+      "imageRef": "swords_08.jpg"
+    },
+    {
+      "id": "swords_09",
+      "name": "宝剑九",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "NINE"
+      },
+      "keywordsUpright": [
+        "焦虑",
+        "失眠",
+        "反复内耗",
+        "深夜恐惧"
+      ],
+      "keywordsReversed": [
+        "缓解焦虑",
+        "清醒回归",
+        "情绪平复"
+      ],
+      "uprightMeaning": "思绪过度反刍放大了担忧。黑夜中的焦虑往往比现实严重，待冷静后再评估。",
+      "reversedMeaning": "正在走出持续的焦虑循环，恐惧感逐步缩小。",
+      "description": "一人在床上坐起双手掩面，身后墙上横挂着九把宝剑。",
+      "element": "AIR",
+      "astrology": "火星在双子座",
+      "numerology": "9：煎熬",
+      "imageRef": "swords_09.jpg"
+    },
+    {
+      "id": "swords_10",
+      "name": "宝剑十",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "TEN"
+      },
+      "keywordsUpright": [
+        "谷底",
+        "背叛",
+        "彻底结束",
+        "最坏已过"
+      ],
+      "keywordsReversed": [
+        "恢复",
+        "重启",
+        "吸取教训"
+      ],
+      "uprightMeaning": "最糟的阶段已经结束。局势触底之后，只剩向上恢复的空间。",
+      "reversedMeaning": "正在从低谷中逐步起身，虽未完全复原，但情况已开始好转。",
+      "description": "一人面朝下倒地，背插十把宝剑，远处地平线泛起曙光。",
+      "element": "AIR",
+      "astrology": "太阳在双子座",
+      "numerology": "10：终结",
+      "imageRef": "swords_10.jpg"
+    },
+    {
+      "id": "swords_page",
+      "name": "宝剑侍从",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "PAGE"
+      },
+      "keywordsUpright": [
+        "好奇",
+        "新想法",
+        "警觉",
+        "沟通"
+      ],
+      "keywordsReversed": [
+        "流言",
+        "思绪分散",
+        "刻薄言辞"
+      ],
+      "uprightMeaning": "思维敏锐且善于追问。适合将这份洞察用于学习与调研，避免无谓争辩。",
+      "reversedMeaning": "言语滑向刻薄，或需留心周围流传的不实消息。",
+      "description": "青年立于风吹的山坡上，高举宝剑警觉环顾。",
+      "element": "AIR",
+      "astrology": "风中之土",
+      "numerology": "侍从：讯息",
+      "imageRef": "swords_page.jpg"
+    },
+    {
+      "id": "swords_knight",
+      "name": "宝剑骑士",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "KNIGHT"
+      },
+      "keywordsUpright": [
+        "行动",
+        "智识",
+        "直接",
+        "抱负"
+      ],
+      "keywordsReversed": [
+        "鲁莽",
+        "强硬",
+        "急躁"
+      ],
+      "uprightMeaning": "节奏明快、直击重点。适合处理明确目标，但在复杂关系中需注意分寸。",
+      "reversedMeaning": "行动过于急促，缺乏通盘考量，容易留下后续问题。",
+      "description": "骑士高举宝剑策马疾驰，马鬃在风中飘扬。",
+      "element": "AIR",
+      "astrology": "风中之风",
+      "numerology": "骑士：追寻",
+      "imageRef": "swords_knight.jpg"
+    },
+    {
+      "id": "swords_queen",
+      "name": "宝剑王后",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "QUEEN"
+      },
+      "keywordsUpright": [
+        "清醒思考",
+        "独立",
+        "坦诚建议",
+        "洞察力"
+      ],
+      "keywordsReversed": [
+        "冷漠",
+        "苛刻评判",
+        "愤世嫉俗"
+      ],
+      "uprightMeaning": "判断清晰、直率客观，不粉饰问题。适合依此寻求或给出诚实建议。",
+      "reversedMeaning": "直率演变为冷酷，或受过往伤害影响而对他人过于苛刻。",
+      "description": "王后端坐于云端王座，一手竖直举剑，一手平举示意。",
+      "element": "AIR",
+      "astrology": "风中之水",
+      "numerology": "王后：化身",
+      "imageRef": "swords_queen.jpg"
+    },
+    {
+      "id": "swords_king",
+      "name": "宝剑国王",
+      "arcana": {
+        "type": "minor",
+        "suit": "SWORDS",
+        "rank": "KING"
+      },
+      "keywordsUpright": [
+        "智识权威",
+        "原则",
+        "公正",
+        "清晰判断"
+      ],
+      "keywordsReversed": [
+        "滥用权威",
+        "冷酷理性",
+        "专断"
+      ],
+      "uprightMeaning": "依据原则与逻辑行事，不受情绪左右。适合需要客观裁断的场合。",
+      "reversedMeaning": "缺少同理心的逻辑易显冷漠，脱离准则的权威易生偏颇。",
+      "description": "头戴王冠的国王端坐石座，手持竖剑，靠背刻有蝴蝶与流云。",
+      "element": "AIR",
+      "astrology": "风中之火",
+      "numerology": "国王：精通",
+      "imageRef": "swords_king.jpg"
+    },
+    {
+      "id": "pentacles_01_ace",
+      "name": "星币王牌",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "ACE"
+      },
+      "keywordsUpright": [
+        "机遇",
+        "繁荣",
+        "新项目",
+        "显化"
+      ],
+      "keywordsReversed": [
+        "错失机会",
+        "匮乏心态",
+        "收益延迟"
+      ],
+      "uprightMeaning": "出现具体且实在的机会，可能关乎工作、收入或长期基础，值得认真投入。",
+      "reversedMeaning": "机会尚在，但犹豫或匮乏感阻碍了行动与承接。",
+      "description": "一只手从云端伸出，在盛开花园上方托起金色星币。",
+      "element": "EARTH",
+      "astrology": "纯土元素",
+      "numerology": "1：开端",
+      "imageRef": "pentacles_01_ace.jpg"
+    },
+    {
+      "id": "pentacles_02",
+      "name": "星币二",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "TWO"
+      },
+      "keywordsUpright": [
+        "平衡",
+        "兼顾",
+        "适应力",
+        "优先级"
+      ],
+      "keywordsReversed": [
+        "不堪重负",
+        "顾此失彼",
+        "安排失当"
+      ],
+      "uprightMeaning": "目前尚能兼顾多项事务，保持灵活与节奏即可，但不宜再增加新负荷。",
+      "reversedMeaning": "精力分配接近极限，需要主动取舍，避免重要事项失控。",
+      "description": "男子边舞边抛接由无限形丝带相连的两枚星币，身后船只随波起伏。",
+      "element": "EARTH",
+      "astrology": "木星在摩羯座",
+      "numerology": "2：平衡",
+      "imageRef": "pentacles_02.jpg"
+    },
+    {
+      "id": "pentacles_03",
+      "name": "星币三",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "THREE"
+      },
+      "keywordsUpright": [
+        "团队合作",
+        "技艺",
+        "协作",
+        "专业打磨"
+      ],
+      "keywordsReversed": [
+        "目标错位",
+        "缺乏协作",
+        "平庸"
+      ],
+      "uprightMeaning": "依靠专业分工与默契协作完成有价值的成果，记得尊重每个人的贡献。",
+      "reversedMeaning": "协作效率偏低，可能因分工不明、意见分歧或标准不一导致。",
+      "description": "工匠在教堂内施工，旁有两人对照图纸商讨细节。",
+      "element": "EARTH",
+      "astrology": "火星在摩羯座",
+      "numerology": "3：协作",
+      "imageRef": "pentacles_03.jpg"
+    },
+    {
+      "id": "pentacles_04",
+      "name": "星币四",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "FOUR"
+      },
+      "keywordsUpright": [
+        "安全感",
+        "储蓄",
+        "控制",
+        "紧抓不放"
+      ],
+      "keywordsReversed": [
+        "慷慨",
+        "放手",
+        "松开控制"
+      ],
+      "uprightMeaning": "重视保有现有资源。适度储蓄有助于稳定，但过度守成会限制流通。",
+      "reversedMeaning": "控制欲开始松动，愿意适度分享与投入，建立更良性的循环。",
+      "description": "头戴王冠者胸抱一枚星币，脚踩两枚，头顶还顶着一枚。",
+      "element": "EARTH",
+      "astrology": "太阳在摩羯座",
+      "numerology": "4：占有",
+      "imageRef": "pentacles_04.jpg"
+    },
+    {
+      "id": "pentacles_05",
+      "name": "星币五",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "FIVE"
+      },
+      "keywordsUpright": [
+        "困境",
+        "损失",
+        "孤立",
+        "忽略支援"
+      ],
+      "keywordsReversed": [
+        "恢复",
+        "寻求帮助",
+        "找到出路"
+      ],
+      "uprightMeaning": "处境艰难时，往往忽视了身边的支持资源。必要时应主动开口求助。",
+      "reversedMeaning": "最困难阶段开始缓解，开始接纳援助并逐步走出低谷。",
+      "description": "两名衣衫褴褛者冒雪走过亮着彩绘玻璃窗的教堂，未察觉室内温暖。",
+      "element": "EARTH",
+      "astrology": "水星在金牛座",
+      "numerology": "5：困境",
+      "imageRef": "pentacles_05.jpg"
+    },
+    {
+      "id": "pentacles_06",
+      "name": "星币六",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "SIX"
+      },
+      "keywordsUpright": [
+        "慷慨",
+        "公平交换",
+        "给予与接受",
+        "施与"
+      ],
+      "keywordsReversed": [
+        "债务",
+        "附带条件",
+        "失衡付出"
+      ],
+      "uprightMeaning": "资源流向需要的地方。无论处于给予还是接受的一方，都可以坦然相待。留意他手中的天平。",
+      "reversedMeaning": "这份馈赠可能附带条件，或者关系陷入单向付出。需要审视失衡之处。",
+      "description": "富商手持天平称量金子，向脚下两名乞讨者分施硬币。",
+      "element": "EARTH",
+      "astrology": "月亮在金牛座",
+      "numerology": "6：交换",
+      "imageRef": "pentacles_06.jpg"
+    },
+    {
+      "id": "pentacles_07",
+      "name": "星币七",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "SEVEN"
+      },
+      "keywordsUpright": [
+        "耐心",
+        "长期视角",
+        "评估",
+        "投入"
+      ],
+      "keywordsReversed": [
+        "急躁",
+        "无效投入",
+        "短视"
+      ],
+      "uprightMeaning": "前期工作已就绪，现阶段需要耐心等待结果显现，避免过早干预。",
+      "reversedMeaning": "耐心接近耗尽，或需坦诚评估当前投入是否值得继续。",
+      "description": "农夫倚着锄头，审视结满七枚星币的藤蔓。",
+      "element": "EARTH",
+      "astrology": "土星在金牛座",
+      "numerology": "7：耐心",
+      "imageRef": "pentacles_07.jpg"
+    },
+    {
+      "id": "pentacles_08",
+      "name": "星币八",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "EIGHT"
+      },
+      "keywordsUpright": [
+        "匠心",
+        "勤勉",
+        "技能精进",
+        "专注工作"
+      ],
+      "keywordsReversed": [
+        "完美主义",
+        "枯燥乏味",
+        "倦怠"
+      ],
+      "uprightMeaning": "通过持续练习与打磨不断提升技艺。保持专注，积累会带来稳定成果。",
+      "reversedMeaning": "重复劳动演变为消耗，或过度追求完美导致反复返工。",
+      "description": "工匠在工作台敲制星币，身旁木柱挂着七枚已完成的作品。",
+      "element": "EARTH",
+      "astrology": "太阳在处女座",
+      "numerology": "8：技艺",
+      "imageRef": "pentacles_08.jpg"
+    },
+    {
+      "id": "pentacles_09",
+      "name": "星币九",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "NINE"
+      },
+      "keywordsUpright": [
+        "丰盛",
+        "自立",
+        "应得收获",
+        "独立成功"
+      ],
+      "keywordsReversed": [
+        "孤独富足",
+        "浮于表面",
+        "独处孤寂"
+      ],
+      "uprightMeaning": "凭借自身努力获得了稳定与体面的生活，可以踏实享受现有成果。",
+      "reversedMeaning": "物质条件不错但略显孤单，或过于注重外在形象而忽略内在感受。",
+      "description": "衣着华贵的女子立于繁茂葡萄园中，戴手套的手上停着蒙眼猎鹰。",
+      "element": "EARTH",
+      "astrology": "金星在处女座",
+      "numerology": "9：自我掌控",
+      "imageRef": "pentacles_09.jpg"
+    },
+    {
+      "id": "pentacles_10",
+      "name": "星币十",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "TEN"
+      },
+      "keywordsUpright": [
+        "传承",
+        "财富",
+        "家族",
+        "稳固繁荣"
+      ],
+      "keywordsReversed": [
+        "家族纷争",
+        "传承受损",
+        "不稳"
+      ],
+      "uprightMeaning": "代表跨代积累的富足与归属感，涵盖物质基础、家庭关系与长期稳定。",
+      "reversedMeaning": "可能出现利益分歧、家庭矛盾或传承安排不畅。",
+      "description": "白发长者携爱犬而坐，旁有年轻伴侣与孩童，十枚星币分布于画面。",
+      "element": "EARTH",
+      "astrology": "水星在处女座",
+      "numerology": "10：土元素完满",
+      "imageRef": "pentacles_10.jpg"
+    },
+    {
+      "id": "pentacles_page",
+      "name": "星币侍从",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "PAGE"
+      },
+      "keywordsUpright": [
+        "勤奋好学",
+        "新机会",
+        "抱负",
+        "踏实开端"
+      ],
+      "keywordsReversed": [
+        "拖延",
+        "缺乏执行",
+        "忽略实操"
+      ],
+      "uprightMeaning": "态度认真务实，愿意从基础学起。适合开启新课程、项目或技能训练。",
+      "reversedMeaning": "停留在空想或纸面阶段，缺少实际操作与持续跟进。",
+      "description": "青年站在绿野中，双手托起星币端详。",
+      "element": "EARTH",
+      "astrology": "土中之土",
+      "numerology": "侍从：学徒",
+      "imageRef": "pentacles_page.jpg"
+    },
+    {
+      "id": "pentacles_knight",
+      "name": "星币骑士",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "KNIGHT"
+      },
+      "keywordsUpright": [
+        "可靠",
+        "有章法",
+        "耐心",
+        "稳步前进"
+      ],
+      "keywordsReversed": [
+        "停滞",
+        "枯燥",
+        "不知变通"
+      ],
+      "uprightMeaning": "节奏平稳、踏实可靠，凭借持续稳定的投入推进目标。",
+      "reversedMeaning": "稳健转为僵化，习惯性重复却缺少突破，需要适当调整做法。",
+      "description": "深甲骑士静坐重型战马，手持星币，身后是开阔田野。",
+      "element": "EARTH",
+      "astrology": "土中之风",
+      "numerology": "骑士：追寻",
+      "imageRef": "pentacles_knight.jpg"
+    },
+    {
+      "id": "pentacles_queen",
+      "name": "星币王后",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "QUEEN"
+      },
+      "keywordsUpright": [
+        "滋养",
+        "务实关怀",
+        "丰盛",
+        "照顾他人"
+      ],
+      "keywordsReversed": [
+        "过度付出",
+        "忽略自我",
+        "过度保护"
+      ],
+      "uprightMeaning": "踏实慷慨，擅长营造安心稳定的生活环境，兼顾物质与身体照料。",
+      "reversedMeaning": "过度照顾他人而忽略自身需求，需要适度补充个人精力。",
+      "description": "王后端坐于繁花花园中，膝放星币，身旁蹲着一只兔子。",
+      "element": "EARTH",
+      "astrology": "土中之水",
+      "numerology": "王后：化身",
+      "imageRef": "pentacles_queen.jpg"
+    },
+    {
+      "id": "pentacles_king",
+      "name": "星币国王",
+      "arcana": {
+        "type": "minor",
+        "suit": "PENTACLES",
+        "rank": "KING"
+      },
+      "keywordsUpright": [
+        "财富",
+        "稳定",
+        "安全感",
+        "稳健经营"
+      ],
+      "keywordsReversed": [
+        "贪婪",
+        "物质主义",
+        "固执"
+      ],
+      "uprightMeaning": "经营稳健、根基扎实，财务与事业管理井井有条，值得信赖。",
+      "reversedMeaning": "过度看重物质占有，或因固守现有成果而停止成长。",
+      "description": "国王坐于刻有公牛的王座上，周围环绕葡萄与星币，身后可见城堡。",
+      "element": "EARTH",
+      "astrology": "土中之火",
+      "numerology": "国王：精通",
+      "imageRef": "pentacles_king.jpg"
+    }
+  ]
+}

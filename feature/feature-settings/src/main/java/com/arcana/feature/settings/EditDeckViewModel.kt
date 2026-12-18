@@ -1,5 +1,6 @@
 package com.arcana.feature.settings
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -12,6 +13,7 @@ import com.arcana.core.domain.model.DeckArt
 import com.arcana.core.domain.repository.CardRepository
 import com.arcana.core.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,6 +40,7 @@ data class EditDeckUiState(
 
 @HiltViewModel
 class EditDeckViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
     private val settingsRepository: SettingsRepository,
     private val cardRepository: CardRepository,
@@ -90,7 +93,7 @@ class EditDeckViewModel @Inject constructor(
                 it.copy(
                     cardsWithImage = if (ok) it.cardsWithImage + card.id else it.cardsWithImage,
                     cardPickingFor = null,
-                    message = if (ok) null else "That file could not be read as an image.",
+                    message = if (ok) null else context.getString(R.string.edit_deck_bad_image),
                 )
             }
         }

@@ -1,5 +1,6 @@
 package com.arcana.feature.settings
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,7 +16,9 @@ import com.arcana.service.ai.cloud.ClaudeModels
 import com.arcana.service.ai.local.LlamaEngine
 import com.arcana.service.ai.local.ModelSpec
 import com.arcana.service.ai.local.ModelStore
+import com.arcana.service.ai.local.titleRes
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -49,6 +52,7 @@ data class SettingsUiState(
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val settingsRepository: SettingsRepository,
     private val modelStore: ModelStore,
     private val engine: LlamaEngine,
@@ -104,7 +108,7 @@ class SettingsViewModel @Inject constructor(
             transient.value = true to null
             val result = modelStore.importGguf(uri)
             transient.value = false to when (result) {
-                is ModelStore.ImportResult.Done -> "${result.spec.title} is ready to use."
+                is ModelStore.ImportResult.Done -> context.getString(R.string.settings_model_ready_message, result.spec.titleRes()?.let { context.getString(it) } ?: result.spec.title)
                 is ModelStore.ImportResult.Failed -> result.message
             }
         }

@@ -59,7 +59,7 @@ data class ReadingScript(
         private const val SUMMARY_TOKENS = 340
         private const val QUESTION_LIMIT = 300
 
-        fun of(request: InterpretationRequest): ReadingScript {
+        fun of(request: InterpretationRequest, language: String? = null, summaryHeading: String = "## Summary"): ReadingScript {
             val drawn = request.drawnCards.sortedBy { it.positionIndex }
             val question = question(request)
             val single = drawn.size == 1
@@ -74,11 +74,11 @@ data class ReadingScript(
             drawn.forEachIndexed { i, card ->
                 val position = request.spread.positions.firstOrNull { it.index == card.positionIndex }
                 turns += Turn(
-                    heading = heading(card, position, numbered = !single),
+                    heading = heading(card, position, numbered = !single, chinese = language != null),
                     prompt = cardBrief(i + 1, drawn.size, card, position) + "\n\n" +
                         "Write ${count(length)} sentences to the reader about what this card says" +
                         (if (question != null) " about their question." else " about their life right now."),
-                    grammar = sentences(length, subject(position)),
+                    grammar = sentences(length, subject(position), chinese = language != null),
                     maxTokens = CARD_TOKENS,
                     recap = recap(card, position),
                 )
@@ -86,10 +86,10 @@ data class ReadingScript(
 
             if (!single) {
                 turns += Turn(
-                    heading = "## Summary",
+                    heading = summaryHeading,
                     prompt = "That was the last card. Write 2 to 4 sentences to the reader that tie all ${drawn.size} cards together" +
                         (if (question != null) " and answer their question plainly." else " and say what to carry forward."),
-                    grammar = sentences(2..4, Subject.READER),
+                    grammar = sentences(2..4, Subject.READER, chinese = language != null),
                     maxTokens = SUMMARY_TOKENS,
                     recap = null,
                 )
@@ -102,7 +102,7 @@ data class ReadingScript(
                 )
                 append("Spread: ${request.spread.name}.\n\n")
             }
-            return ReadingScript(system(request.tone), opening, turns)
+            return ReadingScript(system(request.tone, language), opening, turns)
         }
 
         /** The question as it goes into a prompt: one line, no quote marks of its own, not too long. */
@@ -116,14 +116,17 @@ data class ReadingScript(
                 "Never explain what tarot is and never describe the picture on the card. " +
                 tone.systemHint
 
-        fun system(tone: InterpretationTone): String = voice(tone) + " Write no lists and no headings."
+        fun system(tone: InterpretationTone, language: String? = null): String =
+            voice(tone) + " Write no lists and no headings." +
+                (if (language != null) " Write the reading in $language." else "")
 
         /** The heading for one card: position first, since that is how a spread is read. */
-        fun heading(card: DrawnCard, position: Position?, numbered: Boolean): String {
-            val place = position?.label?.takeIf { it.isNotBlank() } ?: "Card ${card.positionIndex}"
-            val reversed = if (card.orientation == Orientation.REVERSED) " (reversed)" else ""
+        fun heading(card: DrawnCard, position: Position?, numbered: Boolean, chinese: Boolean = false): String {
+            val place = position?.label?.takeIf { it.isNotBlank() }
+                ?: if (chinese) "第 ${card.positionIndex} 张" else "Card ${card.positionIndex}"
+            val reversed = if (card.orientation == Orientation.REVERSED) (if (chinese) "（逆位）" else " (reversed)") else ""
             val number = if (numbered) "${card.positionIndex}. " else ""
-            return "### $number$place: ${card.card.name}$reversed"
+            return if (chinese) "### $number$place：${card.card.name}$reversed" else "### $number$place: ${card.card.name}$reversed"
         }
 
         /**
@@ -157,7 +160,7 @@ data class ReadingScript(
 
         // A place in the spread that is about another person ("Them", "What they want") is read
         // about them. Every other place is read about the reader.
-        private val someoneElse = Regex("\\b(them|they|their)\\b", RegexOption.IGNORE_CASE)
+        private val someoneElse = Regex("\\b(them|they|their)\\b|对方|他们|她们|(?<!其)他|她", RegexOption.IGNORE_CASE)
 
         private fun subject(position: Position?): Subject =
             if (position != null && someoneElse.containsMatchIn(position.label + " " + position.meaning)) Subject.SOMEONE_ELSE else Subject.READER
@@ -170,7 +173,8 @@ data class ReadingScript(
          * cannot turn into a list. The first one opens on its [subject]: left to themselves the
          * smaller models open with a greeting, or talk about the reader instead of to them.
          */
-        fun sentences(range: IntRange, subject: Subject): String {
+        fun sentences(range: IntRange, subject: Subject, chinese: Boolean = false): String {
+            if (chinese) return chineseSentences(range, subject)
             val optional = range.last - range.first
             // "Your" is not allowed to lead into "question", which the smallest models reach for.
             val opener = when (subject) {
@@ -186,6 +190,24 @@ data class ReadingScript(
                 append("sentence ::= [A-Z0-9\"'] char{12,$SENTENCE_CHARS} end\n")
                 append("char ::= [^\\n.!?#*<>\\[\\]{}|\\u2013\\u2014]\n")
                 append("end ::= [.!?] [\"']?\n")
+            }
+        }
+
+        private fun chineseSentences(range: IntRange, subject: Subject): String {
+            val optional = range.last - range.first
+            val opener = when (subject) {
+                Subject.READER -> "\"你\" | \"您\""
+                Subject.SOMEONE_ELSE -> "\"他\" | \"她\""
+            }
+            return buildString {
+                append("root ::= first")
+                repeat(range.first - 1) { append(" (\" \"? sentence)") }
+                if (optional > 0) append(" (\" \"? sentence){0,$optional}")
+                append("\n")
+                append("first ::= ($opener) char{6,$SENTENCE_CHARS} end\n")
+                append("sentence ::= [A-Z0-9\"'\\u4e00-\\u9fff] char{6,$SENTENCE_CHARS} end\n")
+                append("char ::= [^\\n.!?#*<>\\[\\]{}|\\u2013\\u2014。！？]\n")
+                append("end ::= [.!?。！？] [\"'”]?\n")
             }
         }
 

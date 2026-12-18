@@ -1,6 +1,8 @@
 package com.arcana.core.data.repository
 
+import android.content.Context
 import com.arcana.core.common.DispatcherProvider
+import com.arcana.core.data.R
 import com.arcana.core.database.dao.CustomSpreadDao
 import com.arcana.core.database.dao.ReadingDao
 import com.arcana.core.database.entity.CustomSpreadEntity
@@ -10,6 +12,7 @@ import com.arcana.core.database.entity.ReadingEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -25,6 +28,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class BackupRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val customSpreadDao: CustomSpreadDao,
     private val readingDao: ReadingDao,
     private val dispatchers: DispatcherProvider,
@@ -103,11 +107,11 @@ class BackupRepository @Inject constructor(
         val bundle = try {
             json.decodeFromString(BackupBundle.serializer(), jsonString)
         } catch (e: Exception) {
-            return@withContext ImportResult.Failed("Couldn't parse backup file: ${e.message ?: e::class.java.simpleName}")
+            return@withContext ImportResult.Failed(context.getString(R.string.backup_repo_parse_failed, e.message ?: e::class.java.simpleName))
         }
         if (bundle.schemaVersion > 1) {
             return@withContext ImportResult.Failed(
-                "Backup file uses schema v${bundle.schemaVersion}, this app only understands v1. Update Arcana and try again.",
+                context.getString(R.string.backup_repo_schema_too_new, bundle.schemaVersion),
             )
         }
 
@@ -166,7 +170,7 @@ class BackupRepository @Inject constructor(
                 readings = bundle.savedReadings.size,
             )
         } catch (e: Exception) {
-            ImportResult.Failed("Import failed: ${e.message ?: e::class.java.simpleName}")
+            ImportResult.Failed(context.getString(R.string.backup_repo_import_failed, e.message ?: e::class.java.simpleName))
         }
     }
 }

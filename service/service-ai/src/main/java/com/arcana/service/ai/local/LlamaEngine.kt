@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import android.os.Build
 import android.os.Process
 import android.util.Log
+import com.arcana.service.ai.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -72,21 +73,21 @@ class LlamaEngine @Inject constructor(
      */
     suspend fun <T> converse(file: File, block: suspend Conversation.() -> T): T = lock.withLock {
         withContext(worker) {
-            if (!supported) throw IOException("The on-device model needs a 64-bit ARM phone.")
+            if (!supported) throw IOException(context.getString(R.string.llama_error_needs_arm64))
             if (!started) {
                 cpuLibrary = LlamaBridge.nativeInit(context.applicationInfo.nativeLibraryDir, cpuLibraries.toTypedArray())
                 Log.i(TAG, "CPU library: $cpuLibrary")
                 started = true
             }
-            if (cpuLibrary == null) throw IOException("The reading engine could not start on this phone's processor.")
+            if (cpuLibrary == null) throw IOException(context.getString(R.string.llama_error_engine_start))
             if (handle == 0L || loaded != file) {
                 free()
                 val (threads, batchThreads) = Threads.pick()
                 handle = LlamaBridge.nativeLoad(file.absolutePath, CONTEXT_TOKENS, threads, batchThreads)
-                if (handle == 0L) throw IOException("The model file could not be loaded. It may be damaged or of a kind this version cannot run.")
+                if (handle == 0L) throw IOException(context.getString(R.string.llama_error_load_model))
                 loaded = file
             }
-            Conversation(handle).block()
+            Conversation(handle, context).block()
         }
     }
 
@@ -115,7 +116,7 @@ class LlamaEngine @Inject constructor(
     }
 
     /** One conversation with the loaded model. Only valid inside [converse]. */
-    class Conversation internal constructor(private val handle: Long) {
+    class Conversation internal constructor(private val handle: Long, private val context: Context) {
         fun begin(system: String, temperature: Float, topK: Int, topP: Float, repeatPenalty: Float) =
             LlamaBridge.nativeBegin(handle, system.toByteArray(), temperature, topK, topP, repeatPenalty)
 
@@ -129,20 +130,20 @@ class LlamaEngine @Inject constructor(
         fun user(text: String, reserve: Int): Int? {
             val waiting = LlamaBridge.nativeUser(handle, text.toByteArray(), reserve)
             if (waiting == CONTEXT_FULL) return null
-            if (waiting < 0) throw IOException("The model could not read the prompt ($waiting).")
+            if (waiting < 0) throw IOException(context.getString(R.string.llama_error_prompt, waiting))
             return waiting
         }
 
         /** Has the model read up to [maxTokens] more of what is waiting. @return how many are left */
         fun feed(maxTokens: Int): Int {
             val left = LlamaBridge.nativeFeed(handle, maxTokens)
-            if (left < 0) throw IOException("The model failed while reading ($left).")
+            if (left < 0) throw IOException(context.getString(R.string.llama_error_reading, left))
             return left
         }
 
         /** Rules, in llama.cpp's GBNF, that the next reply must follow. Empty for none. */
         fun grammar(gbnf: String) {
-            if (!LlamaBridge.nativeGrammar(handle, gbnf.toByteArray())) throw IOException("The reply rules did not parse.")
+            if (!LlamaBridge.nativeGrammar(handle, gbnf.toByteArray())) throw IOException(context.getString(R.string.llama_error_grammar))
         }
 
         /** The next piece of the reply as UTF-8 bytes, or null when the reply is finished. */

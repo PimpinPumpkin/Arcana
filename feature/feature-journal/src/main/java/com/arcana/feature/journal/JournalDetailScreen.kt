@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -77,11 +78,11 @@ fun JournalDetailScreen(
             TopAppBar(
                 title = { Text(state.reading?.spreadName ?: "") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.journal_back)) }
                 },
                 actions = {
                     if (state.reading != null) {
-                        IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Default.Delete, contentDescription = "Delete this reading") }
+                        IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.journal_delete_desc)) }
                     }
                 },
             )
@@ -92,7 +93,7 @@ fun JournalDetailScreen(
         val deck = state.deck
         if (reading == null || spread == null || deck == null) {
             Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(if (state.isLoading) "" else "This reading is no longer in the journal.")
+                Text(if (state.isLoading) "" else stringResource(R.string.journal_detail_missing))
             }
             return@Scaffold
         }
@@ -125,7 +126,7 @@ fun JournalDetailScreen(
                     val shown = state.draft?.takeIf { it.isNotBlank() } ?: reading.interpretation?.takeIf { it.isNotBlank() && !state.isInterpreting }
                     shown?.let { MarkdownText(text = it) }
                     if (state.isInterpreting) {
-                        WritingIndicator(status = state.status ?: "Writing", progress = state.progress, modifier = Modifier.padding(top = 8.dp))
+                        WritingIndicator(status = state.status ?: stringResource(R.string.journal_writing), progress = state.progress, modifier = Modifier.padding(top = 8.dp))
                     }
                     state.error?.let {
                         Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
@@ -135,17 +136,17 @@ fun JournalDetailScreen(
                         state.isInterpreting -> FilledTonalButton(onClick = viewModel::stopInterpretation, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                             Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Stop")
+                            Text(stringResource(R.string.journal_action_stop))
                         }
                         hasReading -> FilledTonalButton(onClick = viewModel::requestInterpretation, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                             Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Interpret again")
+                            Text(stringResource(R.string.journal_action_interpret_again))
                         }
                         else -> Button(onClick = viewModel::requestInterpretation, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
                             Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Interpret")
+                            Text(stringResource(R.string.journal_action_interpret))
                         }
                     }
                 }
@@ -154,8 +155,8 @@ fun JournalDetailScreen(
                 OutlinedTextField(
                     value = state.notes,
                     onValueChange = viewModel::onNotesChange,
-                    label = { Text("Your notes") },
-                    supportingText = { Text("Saved as you type") },
+                    label = { Text(stringResource(R.string.journal_notes_label)) },
+                    supportingText = { Text(stringResource(R.string.journal_notes_support)) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                     minLines = 4,
                 )
@@ -167,15 +168,15 @@ fun JournalDetailScreen(
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete this reading?") },
-            text = { Text("The cards, the reading and your notes are removed from the journal. This cannot be undone.") },
+            title = { Text(stringResource(R.string.journal_delete_title)) },
+            text = { Text(stringResource(R.string.journal_detail_delete_message)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
                     viewModel.deleteReading(onBack)
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.journal_delete_confirm)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Keep") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.journal_keep)) } },
         )
     }
 }

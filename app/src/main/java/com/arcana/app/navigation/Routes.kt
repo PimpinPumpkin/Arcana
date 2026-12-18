@@ -52,4 +52,7 @@ object Routes {
 
     /** Backup & restore (export / import custom spreads + saved readings). */
     const val BACKUP = "backup"
+
+    /** Display language picker. Reachable from Settings -> Display language. */
+    const val LANGUAGE = "language"
 }

@@ -62,7 +62,7 @@ fun LibraryScreen(
                 trailingIcon = {
                     if (ui.query.isNotEmpty()) {
                         IconButton(onClick = { viewModel.onQueryChanged("") }) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear search")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.library_clear_search))
                         }
                     }
                 },
@@ -79,7 +79,7 @@ fun LibraryScreen(
             if (ui.cards.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        text = if (ui.isLoading) "Loading deck…" else "No cards match",
+                        text = if (ui.isLoading) stringResource(R.string.library_loading) else stringResource(R.string.library_no_match),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

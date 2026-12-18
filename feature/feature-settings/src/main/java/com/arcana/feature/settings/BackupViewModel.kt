@@ -49,14 +49,14 @@ class BackupViewModel @Inject constructor(
                 withContext(dispatchers.io) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { out ->
                         out.write(jsonString.toByteArray(Charsets.UTF_8))
-                    } ?: throw java.io.IOException("Couldn't open file for writing")
+                    } ?: throw java.io.IOException(context.getString(R.string.backup_error_open_write))
                 }
                 _state.update { it.copy(isExporting = false, lastExportTo = uri) }
             } catch (e: Exception) {
                 _state.update {
                     it.copy(
                         isExporting = false,
-                        errorMessage = "Export failed: ${e.message ?: e::class.java.simpleName}",
+                        errorMessage = context.getString(R.string.backup_error_export_failed, e.message ?: e::class.java.simpleName),
                     )
                 }
             }
@@ -69,7 +69,7 @@ class BackupViewModel @Inject constructor(
             try {
                 val jsonString = withContext(dispatchers.io) {
                     context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
-                        ?: throw java.io.IOException("Couldn't open file for reading")
+                        ?: throw java.io.IOException(context.getString(R.string.backup_error_open_read))
                 }
                 val result = backupRepository.importJson(jsonString)
                 _state.update { it.copy(isImporting = false, importResult = result) }
@@ -77,7 +77,7 @@ class BackupViewModel @Inject constructor(
                 _state.update {
                     it.copy(
                         isImporting = false,
-                        errorMessage = "Import failed: ${e.message ?: e::class.java.simpleName}",
+                        errorMessage = context.getString(R.string.backup_error_import_failed, e.message ?: e::class.java.simpleName),
                     )
                 }
             }

@@ -1,5 +1,6 @@
 package com.arcana.feature.settings
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,6 +9,7 @@ import com.arcana.core.data.repository.DeckImporter
 import com.arcana.core.domain.model.DeckArt
 import com.arcana.core.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,6 +33,7 @@ data class ManageDecksUiState(
 
 @HiltViewModel
 class ManageDecksViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val settingsRepository: SettingsRepository,
     private val deckImporter: DeckImporter,
     private val customDeckStore: CustomDeckStore,
@@ -98,7 +101,7 @@ class ManageDecksViewModel @Inject constructor(
                     it.copy(
                         isExporting = false,
                         pendingExport = null,
-                        exportSuccess = "Exported ${deck.name}: ${result.total} file${if (result.total == 1) "" else "s"} packed.",
+                        exportSuccess = context.resources.getQuantityString(R.plurals.manage_decks_exported_count, result.total, deck.name, result.total),
                     )
                 }
                 is DeckImporter.Result.Failed -> _state.update {

@@ -110,6 +110,16 @@ class ReadingScriptTest {
     }
 
     @Test
+    fun `a Chinese script asks for Chinese and its grammar takes Chinese sentences`() {
+        val script = ReadingScript.of(three, language = "Simplified Chinese")
+        assertTrue(script.system.contains("Write the reading in Simplified Chinese."))
+        assertTrue(script.turns[0].grammar.startsWith("root ::= first (\" \"? sentence)"))
+        assertTrue(script.turns[0].grammar.contains("\"你\""))
+        assertTrue(script.turns[0].grammar.contains("。！？"))
+        assertTrue(script.turns[0].grammar.contains("\\u4e00-\\u9fff"))
+    }
+
+    @Test
     fun `every spread and card makes a prompt without a dash`() {
         Fixtures.spreads.values.forEach { spread ->
             val ids = Fixtures.cards.keys.shuffled(java.util.Random(spread.id.hashCode().toLong())).take(spread.positions.size)

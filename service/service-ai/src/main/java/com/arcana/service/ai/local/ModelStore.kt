@@ -6,6 +6,7 @@ import android.provider.OpenableColumns
 import com.arcana.core.common.DispatcherProvider
 import com.arcana.core.domain.model.AiBackendType
 import com.arcana.core.domain.repository.SettingsRepository
+import com.arcana.service.ai.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -192,11 +193,11 @@ class ModelStore @Inject constructor(
             val digest = MessageDigest.getInstance("SHA-256")
             val copied = context.contentResolver.openInputStream(uri)?.use { input ->
                 staging.outputStream().use { out -> copy(input, out::write, digest) }
-            } ?: return@withContext ImportResult.Failed("Could not open that file.")
+            } ?: return@withContext ImportResult.Failed(context.getString(R.string.model_error_open_file))
             val magic = ByteArray(4)
             staging.inputStream().use { it.read(magic) }
             if (!magic.contentEquals("GGUF".toByteArray())) {
-                return@withContext ImportResult.Failed("That is not a GGUF model file.")
+                return@withContext ImportResult.Failed(context.getString(R.string.model_error_not_gguf))
             }
             val hash = digest.digest().joinToString("") { "%02x".format(it) }
             val known = ModelCatalog.all.firstOrNull { it.sha256 == hash }
@@ -205,7 +206,7 @@ class ModelStore @Inject constructor(
                 jobs.remove(spec.id)?.cancel()
                 val target = File(dir, spec.fileName)
                 target.delete()
-                if (!staging.renameTo(target)) return@withContext ImportResult.Failed("Could not save the model.")
+                if (!staging.renameTo(target)) return@withContext ImportResult.Failed(context.getString(R.string.model_error_save))
                 if (known == null) {
                     prefs.edit().putString(IMPORTED_NAME, spec.title).apply()
                     _imported.value = spec
@@ -216,7 +217,7 @@ class ModelStore @Inject constructor(
             installed(spec)
             ImportResult.Done(spec)
         } catch (e: Exception) {
-            ImportResult.Failed(if (isDiskFull(e)) "Not enough free space for that file." else "Import failed: ${e.message ?: e.javaClass.simpleName}")
+            ImportResult.Failed(if (isDiskFull(e)) context.getString(R.string.model_error_no_space) else context.getString(R.string.model_error_import_failed, e.message ?: e.javaClass.simpleName))
         } finally {
             staging.delete()
         }
@@ -273,7 +274,7 @@ class ModelStore @Inject constructor(
             throw ChecksumException()
         }
         val target = File(dir, spec.fileName)
-        if (!part.renameTo(target)) throw IOException("Could not move the downloaded file into place.")
+        if (!part.renameTo(target)) throw IOException(context.getString(R.string.model_error_move))
     }
 
     /** Appends to [part] from wherever a previous attempt stopped, trying each source in turn. */
@@ -285,7 +286,7 @@ class ModelStore @Inject constructor(
         }
         if (have == spec.bytes) return
         val needed = spec.bytes - have + HEADROOM_BYTES
-        if (dir.usableSpace < needed) throw DiskFullException("Needs ${megabytes(needed)} MB free; the phone has ${megabytes(dir.usableSpace)} MB.")
+        if (dir.usableSpace < needed) throw DiskFullException(context.getString(R.string.model_error_needs_space, megabytes(needed), megabytes(dir.usableSpace)))
 
         var last: IOException? = null
         for (url in spec.urls) {
@@ -298,15 +299,15 @@ class ModelStore @Inject constructor(
                     if (response.code == 416) {
                         // The server says there is nothing past what we hold. Start this file over.
                         part.delete()
-                        throw IOException("The download could not be resumed.")
+                        throw IOException(context.getString(R.string.model_error_resume))
                     }
-                    if (!response.isSuccessful) throw ServerException("The download server answered ${response.code}.")
+                    if (!response.isSuccessful) throw ServerException(context.getString(R.string.model_error_server_code, response.code))
                     if (response.code == 200 && have > 0) {
                         // The server ignored the range and is sending the whole file again.
                         part.delete()
                         have = 0
                     }
-                    val body = response.body ?: throw IOException("The download server sent nothing.")
+                    val body = response.body ?: throw IOException(context.getString(R.string.model_error_empty_body))
                     RandomAccessFile(part, "rw").use { out ->
                         out.seek(have)
                         body.byteStream().use { input ->
@@ -322,13 +323,13 @@ class ModelStore @Inject constructor(
                         }
                     }
                 }
-                if (have != spec.bytes) throw IOException("The connection dropped.")
+                if (have != spec.bytes) throw IOException(context.getString(R.string.model_error_connection_dropped))
                 return
             } catch (e: ServerException) {
                 last = e // this source does not have it; the next might
             }
         }
-        throw last ?: IOException("No download source is set for this model.")
+        throw last ?: IOException(context.getString(R.string.model_error_no_source))
     }
 
     private suspend fun copy(input: InputStream, write: (ByteArray, Int, Int) -> Unit, digest: MessageDigest? = null): Long {
@@ -360,11 +361,11 @@ class ModelStore @Inject constructor(
 
     private fun failure(e: Throwable): State.Failed = when {
         e is DiskFullException -> State.Failed(FailureKind.DISK_FULL, e.message!!)
-        isDiskFull(e) -> State.Failed(FailureKind.DISK_FULL, "The phone ran out of space. Free some and try again.")
-        e is ChecksumException -> State.Failed(FailureKind.CHECKSUM, "The file arrived damaged. Try again.")
+        isDiskFull(e) -> State.Failed(FailureKind.DISK_FULL, context.getString(R.string.model_error_disk_full))
+        e is ChecksumException -> State.Failed(FailureKind.CHECKSUM, context.getString(R.string.model_error_damaged))
         e is ServerException -> State.Failed(FailureKind.SERVER, e.message!!)
-        e is UnknownHostException -> State.Failed(FailureKind.NETWORK, "No connection. It will carry on from where it stopped.")
-        e is IOException -> State.Failed(FailureKind.NETWORK, "The connection dropped. It will carry on from where it stopped.")
+        e is UnknownHostException -> State.Failed(FailureKind.NETWORK, context.getString(R.string.model_error_no_connection))
+        e is IOException -> State.Failed(FailureKind.NETWORK, context.getString(R.string.model_error_connection_lost))
         else -> State.Failed(FailureKind.UNKNOWN, e.message ?: e.javaClass.simpleName)
     }
 

@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -32,6 +34,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -56,8 +59,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -65,15 +71,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.arcana.core.domain.model.AiBackendType
 import com.arcana.core.domain.model.DeckArt
 import com.arcana.core.domain.model.ThemeMode
+import com.arcana.core.data.util.AppLanguage
 import com.arcana.core.domain.model.ThemePreset
 import com.arcana.core.ui.util.formatBytes
 import com.arcana.service.ai.cloud.ClaudeModels
 import com.arcana.service.ai.local.ModelSpec
 import com.arcana.service.ai.local.ModelStore
+import com.arcana.service.ai.local.creditRes
+import com.arcana.service.ai.local.summaryRes
+import com.arcana.service.ai.local.titleRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
+    onDisplayLanguage: () -> Unit = {},
     onManageDecks: () -> Unit,
     onBackupRestore: () -> Unit,
     /** Opens the list of recent changes. Null in a build that carries none. */
@@ -108,7 +119,7 @@ fun SettingsScreen(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Settings") }) },
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         if (appearance == null || ai == null) {
@@ -120,39 +131,55 @@ fun SettingsScreen(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { SectionLabel("Appearance") }
+            item { SectionLabel(stringResource(R.string.settings_section_appearance)) }
             item { ThemeModeSelector(mode = appearance.themeMode, onChange = viewModel::setThemeMode) }
             items(state.themes, key = { "theme-" + it.id }) { theme ->
                 ThemeRow(preset = theme, selected = appearance.themeId == theme.id, onSelect = { viewModel.setTheme(theme.id) })
             }
 
             item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
-            item { SectionLabel("Card deck") }
+            item { SectionLabel(stringResource(R.string.settings_section_language)) }
+            item {
+                val currentTag = remember(context) { AppLanguage.get(context) }
+                val currentLabel = when (currentTag) {
+                    AppLanguage.ENGLISH -> stringResource(R.string.settings_language_en)
+                    AppLanguage.SIMPLIFIED_CHINESE -> stringResource(R.string.settings_language_zh)
+                    else -> stringResource(R.string.settings_language_system)
+                }
+                LinkCard(
+                    title = stringResource(R.string.settings_language_entry_title),
+                    hint = stringResource(R.string.settings_language_entry_hint, currentLabel),
+                    onClick = onDisplayLanguage,
+                )
+            }
+
+            item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
+            item { SectionLabel(stringResource(R.string.settings_section_card_deck)) }
             items(state.decks, key = { "deck-" + it.id }) { deck ->
                 DeckRow(deck = deck, selected = appearance.deckArtId == deck.id, onSelect = { viewModel.setDeck(deck.id) })
             }
             item {
                 LinkCard(
-                    title = "Your own decks",
-                    hint = "Import card images from a folder or ZIP, or set them one card at a time.",
+                    title = stringResource(R.string.settings_own_decks_title),
+                    hint = stringResource(R.string.settings_own_decks_hint),
                     onClick = onManageDecks,
                 )
             }
 
             item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
-            item { SectionLabel("Who writes the reading") }
+            item { SectionLabel(stringResource(R.string.settings_section_who_writes)) }
             item {
                 ChoiceRow(
-                    title = "The cards' own meanings",
-                    hint = "Built in. Each card's written meaning, position by position.",
+                    title = stringResource(R.string.settings_backend_cards_title),
+                    hint = stringResource(R.string.settings_backend_cards_hint),
                     selected = ai.backendType == AiBackendType.RULE_BASED,
                     onSelect = { viewModel.setBackend(AiBackendType.RULE_BASED) },
                 )
             }
             item {
                 ChoiceRow(
-                    title = "A model on this phone",
-                    hint = "Private, and works with no connection once it is downloaded.",
+                    title = stringResource(R.string.settings_backend_local_title),
+                    hint = stringResource(R.string.settings_backend_local_hint),
                     selected = ai.backendType == AiBackendType.LOCAL_LLM,
                     onSelect = { viewModel.setBackend(AiBackendType.LOCAL_LLM) },
                 )
@@ -160,7 +187,7 @@ fun SettingsScreen(
             if (!state.localSupported) {
                 item {
                     Text(
-                        "This phone cannot run a model: it needs a 64-bit ARM system.",
+                        stringResource(R.string.settings_local_unsupported),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 16.dp),
@@ -169,7 +196,7 @@ fun SettingsScreen(
             } else {
                 item {
                     Text(
-                        "Times are for a three-card reading on a mid-range phone from 2020. Newer phones are quicker.",
+                        stringResource(R.string.settings_times_note),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(start = 16.dp),
@@ -192,14 +219,14 @@ fun SettingsScreen(
                         enabled = !state.importing,
                         modifier = Modifier.padding(start = 8.dp),
                     ) {
-                        Text(if (state.importing) "Copying the file" else "Use a model file I already have (.gguf)")
+                        Text(if (state.importing) stringResource(R.string.settings_model_import_copying) else stringResource(R.string.settings_model_import_use))
                     }
                 }
             }
             item {
                 ChoiceRow(
-                    title = "Claude",
-                    hint = "Anthropic's hosted model, with your own API key. Needs a connection; the cards and your question are sent to Anthropic.",
+                    title = stringResource(R.string.settings_backend_claude_title),
+                    hint = stringResource(R.string.settings_backend_claude_hint),
                     selected = ai.backendType == AiBackendType.CLAUDE_API,
                     onSelect = { viewModel.setBackend(AiBackendType.CLAUDE_API) },
                 )
@@ -209,31 +236,46 @@ fun SettingsScreen(
             }
 
             item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
-            item { SectionLabel("Backup") }
+            item { SectionLabel(stringResource(R.string.settings_section_backup)) }
             item {
                 LinkCard(
-                    title = "Back up and restore",
-                    hint = "Save your readings and custom spreads to a file, or bring them back from one.",
+                    title = stringResource(R.string.settings_backup_title),
+                    hint = stringResource(R.string.settings_backup_hint),
                     onClick = onBackupRestore,
                 )
             }
 
             item { HorizontalDivider(Modifier.padding(top = 8.dp)) }
-            item { SectionLabel("About") }
+            item { SectionLabel(stringResource(R.string.settings_section_about)) }
             if (onWhatsNew != null) {
-                item { LinkCard(title = "What's new", hint = "The latest changes in this version.", onClick = onWhatsNew) }
+                item { LinkCard(title = stringResource(R.string.settings_whats_new_title), hint = stringResource(R.string.settings_whats_new_hint), onClick = onWhatsNew) }
             }
             item {
                 val version = remember {
                     runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
                 }
-                Text(
-                    "Arcana $version. Free software under the GPL 3.0. The card meanings are written for this app; the Rider-Waite-Smith art is in the public domain. " +
-                        "Models run with llama.cpp (MIT)" +
-                        (state.engineLibrary?.let { ", in its ${it.removePrefix("android_")} build for this phone's processor." } ?: "."),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                val engineSuffix = state.engineLibrary?.let {
+                    stringResource(R.string.settings_about_engine_suffix, it.removePrefix("android_"))
+                } ?: "."
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        stringResource(R.string.settings_about_body, version, engineSuffix),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Column {
+                        Text(
+                            stringResource(R.string.settings_about_translations_title),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            stringResource(R.string.settings_about_translations_list),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         }
     }
@@ -241,17 +283,41 @@ fun SettingsScreen(
     removing?.let { spec ->
         AlertDialog(
             onDismissRequest = { removing = null },
-            title = { Text("Remove ${spec.title}?") },
-            text = { Text("This frees ${formatBytes(spec.bytes)}. Getting it back means downloading it again.") },
+            title = { Text(stringResource(R.string.settings_remove_model_title, spec.titleRes()?.let { stringResource(it) } ?: spec.title)) },
+            text = { Text(stringResource(R.string.settings_remove_model_body, formatBytes(spec.bytes))) },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.remove(spec)
                     removing = null
-                }) { Text("Remove") }
+                }) { Text(stringResource(R.string.settings_action_remove)) }
             },
-            dismissButton = { TextButton(onClick = { removing = null }) { Text("Keep") } },
+            dismissButton = { TextButton(onClick = { removing = null }) { Text(stringResource(R.string.settings_action_keep)) } },
         )
     }
+}
+
+@StringRes
+private fun ThemePreset.nameRes(): Int? = when (id) {
+    "mystic_twilight" -> R.string.theme_mystic_twilight_name
+    "moonlight" -> R.string.theme_moonlight_name
+    "golden_sun" -> R.string.theme_golden_sun_name
+    "forest_oracle" -> R.string.theme_forest_oracle_name
+    "rider_waite_classic" -> R.string.theme_rider_waite_classic_name
+    "midnight_ink" -> R.string.theme_midnight_ink_name
+    "dynamic" -> R.string.theme_dynamic_name
+    else -> null
+}
+
+@StringRes
+private fun ThemePreset.descriptionRes(): Int? = when (id) {
+    "mystic_twilight" -> R.string.theme_mystic_twilight_description
+    "moonlight" -> R.string.theme_moonlight_description
+    "golden_sun" -> R.string.theme_golden_sun_description
+    "forest_oracle" -> R.string.theme_forest_oracle_description
+    "rider_waite_classic" -> R.string.theme_rider_waite_classic_description
+    "midnight_ink" -> R.string.theme_midnight_ink_description
+    "dynamic" -> R.string.theme_dynamic_description
+    else -> null
 }
 
 @Composable
@@ -262,7 +328,11 @@ private fun SectionLabel(text: String) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThemeModeSelector(mode: ThemeMode, onChange: (ThemeMode) -> Unit) {
-    val modes = listOf(ThemeMode.SYSTEM to "Follow system", ThemeMode.LIGHT to "Light", ThemeMode.DARK to "Dark")
+    val modes = listOf(
+        ThemeMode.SYSTEM to stringResource(R.string.settings_theme_system),
+        ThemeMode.LIGHT to stringResource(R.string.settings_theme_light),
+        ThemeMode.DARK to stringResource(R.string.settings_theme_dark),
+    )
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         modes.forEachIndexed { index, (m, label) ->
             SegmentedButton(
@@ -290,8 +360,8 @@ private fun ThemeRow(preset: ThemePreset, selected: Boolean, onSelect: () -> Uni
                 ColorSwatch(preset.tertiaryHex)
             }
             Column(modifier = Modifier.weight(1f).padding(start = if (preset.supportsDynamic) 0.dp else 12.dp)) {
-                Text(preset.name, style = MaterialTheme.typography.titleSmall)
-                Text(preset.description, style = MaterialTheme.typography.bodySmall)
+                Text(preset.nameRes()?.let { stringResource(it) } ?: preset.name, style = MaterialTheme.typography.titleSmall)
+                Text(preset.descriptionRes()?.let { stringResource(it) } ?: preset.description, style = MaterialTheme.typography.bodySmall)
             }
             RadioButton(selected = selected, onClick = onSelect)
         }
@@ -325,7 +395,7 @@ private fun DeckRow(deck: DeckArt, selected: Boolean, onSelect: () -> Unit) {
 }
 
 @Composable
-private fun ChoiceRow(title: String, hint: String, selected: Boolean, onSelect: () -> Unit) {
+internal fun ChoiceRow(title: String, hint: String, selected: Boolean, onSelect: () -> Unit) {
     Card(onClick = onSelect, modifier = Modifier.fillMaxWidth(), colors = selectableColors(selected)) {
         Row(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
@@ -377,27 +447,27 @@ private fun ModelCard(
         Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("${spec.title} · ${formatBytes(spec.bytes)}", style = MaterialTheme.typography.titleSmall)
-                    Text(spec.summary, style = MaterialTheme.typography.bodySmall)
-                    Text(spec.credit, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 2.dp))
+                    Text("${spec.titleRes()?.let { stringResource(it) } ?: spec.title} · ${formatBytes(spec.bytes)}", style = MaterialTheme.typography.titleSmall)
+                    Text(spec.summaryRes()?.let { stringResource(it) } ?: spec.summary, style = MaterialTheme.typography.bodySmall)
+                    Text(spec.creditRes()?.let { stringResource(it) } ?: spec.credit, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 2.dp))
                 }
                 if (state is ModelStore.State.Installed) RadioButton(selected = row.inUse, onClick = onUse)
             }
             when (state) {
                 is ModelStore.State.Downloading -> {
                     Text(
-                        "${formatBytes(state.doneBytes)} of ${formatBytes(state.totalBytes)}",
+                        stringResource(R.string.settings_model_progress, formatBytes(state.doneBytes), formatBytes(state.totalBytes)),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(top = 8.dp),
                     )
                     LinearProgressIndicator(progress = { state.fraction }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
                 }
                 is ModelStore.State.Verifying -> {
-                    Text("Checking the file", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+                    Text(stringResource(R.string.settings_model_checking), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
                 }
                 is ModelStore.State.Paused -> Text(
-                    "Paused at ${formatBytes(state.doneBytes)} of ${formatBytes(state.totalBytes)}",
+                    stringResource(R.string.settings_model_paused_at, formatBytes(state.doneBytes), formatBytes(state.totalBytes)),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 8.dp),
                 )
@@ -411,17 +481,17 @@ private fun ModelCard(
             }
             Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 when (state) {
-                    is ModelStore.State.Missing -> Button(onClick = onInstall) { Text("Download") }
-                    is ModelStore.State.Downloading -> OutlinedButton(onClick = onPause) { Text("Pause") }
+                    is ModelStore.State.Missing -> Button(onClick = onInstall) { Text(stringResource(R.string.settings_model_download)) }
+                    is ModelStore.State.Downloading -> OutlinedButton(onClick = onPause) { Text(stringResource(R.string.settings_model_pause)) }
                     is ModelStore.State.Paused -> {
-                        Button(onClick = onInstall) { Text("Resume") }
-                        OutlinedButton(onClick = onDiscard) { Text("Discard") }
+                        Button(onClick = onInstall) { Text(stringResource(R.string.settings_model_resume)) }
+                        OutlinedButton(onClick = onDiscard) { Text(stringResource(R.string.settings_model_discard)) }
                     }
                     is ModelStore.State.Failed -> {
-                        Button(onClick = onInstall) { Text("Try again") }
-                        OutlinedButton(onClick = onDiscard) { Text("Discard") }
+                        Button(onClick = onInstall) { Text(stringResource(R.string.settings_model_retry)) }
+                        OutlinedButton(onClick = onDiscard) { Text(stringResource(R.string.settings_model_discard)) }
                     }
-                    is ModelStore.State.Installed -> OutlinedButton(onClick = onRemove) { Text("Remove") }
+                    is ModelStore.State.Installed -> OutlinedButton(onClick = onRemove) { Text(stringResource(R.string.settings_action_remove)) }
                     is ModelStore.State.Verifying -> Unit
                 }
             }
@@ -433,26 +503,35 @@ private fun ModelCard(
 @Composable
 private fun ClaudeSettings(key: String, model: String, onSaveKey: (String) -> Unit, onModel: (String) -> Unit) {
     var draft by remember(key) { mutableStateOf(key) }
+    var keyVisible by remember { mutableStateOf(false) }
     Column(modifier = Modifier.fillMaxWidth().padding(start = 16.dp)) {
         OutlinedTextField(
             value = draft,
             onValueChange = { draft = it },
-            label = { Text("Anthropic API key") },
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            label = { Text(stringResource(R.string.settings_claude_key_label)) },
+            visualTransformation = if (keyVisible) VisualTransformation.None else PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
+            trailingIcon = {
+                IconButton(onClick = { keyVisible = !keyVisible }) {
+                    Icon(
+                        imageVector = if (keyVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                        contentDescription = stringResource(if (keyVisible) R.string.settings_key_hide else R.string.settings_key_show),
+                    )
+                }
+            },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         Text(
-            "The key stays on this phone and is sent only to api.anthropic.com.",
+            stringResource(R.string.settings_claude_key_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
         )
         Button(onClick = { onSaveKey(draft) }, enabled = draft.trim() != key) {
-            Text(if (draft.trim() == key && key.isNotEmpty()) "Key saved" else "Save key")
+            Text(if (draft.trim() == key && key.isNotEmpty()) stringResource(R.string.settings_claude_key_saved) else stringResource(R.string.settings_claude_key_save))
         }
-        Text("Model", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+        Text(stringResource(R.string.settings_claude_model_label), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ClaudeModels.offered.forEach { (id, name) ->
                 FilterChip(selected = model == id, onClick = { onModel(id) }, label = { Text(name) })

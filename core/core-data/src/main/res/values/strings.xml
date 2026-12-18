@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deck_import_error_open_folder">Could not open that folder.</string>
+    <string name="deck_import_error_no_match">None of the images there could be matched to a card. Name each file for its card, like &quot;The Fool&quot;, &quot;Queen of Cups&quot; or &quot;wands_05&quot;.</string>
+    <string name="deck_import_error_failed">Import failed: %1$s</string>
+    <string name="deck_import_error_open_file">Could not open that file.</string>
+    <string name="deck_import_error_save">Could not save the deck.</string>
+    <string name="deck_import_error_archive_too_large">The archive is too large.</string>
+    <string name="deck_import_error_file_too_large">A file in the archive is too large.</string>
+    <string name="deck_export_error_empty">This deck has nothing to export.</string>
+    <string name="deck_export_error_open">Could not open the file to write to.</string>
+    <string name="deck_export_error_failed">Export failed: %1$s</string>
+
+    <string name="backup_repo_parse_failed">Couldn\'t parse backup file: %1$s</string>
+    <string name="backup_repo_schema_too_new">Backup file uses schema v%1$d, this app only understands v1. Update Arcana and try again.</string>
+    <string name="backup_repo_import_failed">Import failed: %1$s</string>
+</resources>

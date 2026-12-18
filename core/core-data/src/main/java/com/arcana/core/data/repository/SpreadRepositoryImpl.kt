@@ -12,11 +12,13 @@ import com.arcana.core.domain.model.SpreadDifficulty
 import com.arcana.core.domain.model.SpreadLayout
 import com.arcana.core.domain.repository.SettingsRepository
 import com.arcana.core.domain.repository.SpreadRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -32,14 +34,15 @@ class SpreadRepositoryImpl @Inject constructor(
 
     private val bundledCache = MutableStateFlow<List<Spread>>(emptyList())
     private val initMutex = Mutex()
-    private var initialized = false
+    private var loadedLanguage: String? = null
 
     private suspend fun ensureLoaded() {
-        if (initialized) return
+        val language = loader.currentLanguage()
+        if (loadedLanguage == language) return
         initMutex.withLock {
-            if (initialized) return
+            if (loadedLanguage == language) return
             bundledCache.value = loader.loadSpreads()
-            initialized = true
+            loadedLanguage = language
         }
     }
 
@@ -54,18 +57,21 @@ class SpreadRepositoryImpl @Inject constructor(
      * empty bundled set on first collection, which 0.4.0 shipped with: the
      * picker showed only "Create a custom spread" and the user's own spreads.
      */
-    override fun observeAllSpreads(): Flow<List<Spread>> = flow {
-        ensureLoaded()
-        emitAll(
-            combine(
-                bundledCache,
-                customSpreadDao.observeAll(),
-                settingsRepository.spreadOrder,
-            ) { bundled, customRows, order ->
-                val customSpreads = customRows.map { it.toDomain() }
-                applyUserOrder(bundled + customSpreads, order)
-            }
-        )
+    @OptIn(ExperimentalCoroutinesApi::class)
+    override fun observeAllSpreads(): Flow<List<Spread>> = loader.languageFlow.flatMapLatest {
+        flow {
+            ensureLoaded()
+            emitAll(
+                combine(
+                    bundledCache,
+                    customSpreadDao.observeAll(),
+                    settingsRepository.spreadOrder,
+                ) { bundled, customRows, order ->
+                    val customSpreads = customRows.map { it.toDomain() }
+                    applyUserOrder(bundled + customSpreads, order)
+                }
+            )
+        }
     }
 
     override suspend fun getAllSpreads(): List<Spread> {

@@ -47,7 +47,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.arcana.core.domain.model.Spread
 import com.arcana.core.ui.components.Tag
-import com.arcana.core.ui.util.cardCount
+import com.arcana.core.ui.util.cardCountText
+import com.arcana.core.ui.util.labelRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,7 +91,7 @@ fun SpreadPickerScreen(
                     .fillMaxSize(),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("Loading spreads…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.spreads_loading), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             return@Scaffold
         }
@@ -204,18 +205,18 @@ fun SpreadPickerScreen(
     spreadPendingDelete?.let { spread ->
         AlertDialog(
             onDismissRequest = { spreadPendingDelete = null },
-            title = { Text("Delete \"${spread.name}\"?") },
+            title = { Text(stringResource(R.string.spreads_delete_title, spread.name)) },
             text = {
-                Text("This removes the custom spread and any saved readings keep their snapshot. Bundled spreads can't be deleted.")
+                Text(stringResource(R.string.spreads_delete_message))
             },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.deleteCustomSpread(spread.id)
                     spreadPendingDelete = null
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.spreads_delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { spreadPendingDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { spreadPendingDelete = null }) { Text(stringResource(R.string.spreads_cancel)) }
             },
         )
     }
@@ -244,14 +245,14 @@ private fun SpreadInfoDialog(
                     text = if (spread.description.isNotBlank()) {
                         spread.description
                     } else if (isCustom) {
-                        "No description provided for this custom spread."
+                        stringResource(R.string.spreads_custom_no_description)
                     } else {
                         ""
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(
-                    text = "${cardCount(spread.cardCount)} · ${spread.difficulty.displayName}",
+                    text = "${cardCountText(spread.cardCount)} · ${stringResource(spread.difficulty.labelRes())}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 12.dp),
@@ -372,10 +373,10 @@ private fun SpreadCard(
                 }
                 if (showAffordances) {
                     IconButton(onClick = onEdit) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit spread")
+                        Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.spreads_edit_desc))
                     }
                     IconButton(onClick = onDelete) {
-                        Icon(Icons.Default.Close, contentDescription = "Delete spread")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.spreads_delete_desc))
                     }
                 }
             }
@@ -383,9 +384,9 @@ private fun SpreadCard(
                 modifier = Modifier.padding(top = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Tag(cardCount(spread.cardCount))
-                Tag(spread.difficulty.displayName)
-                if (isCustom) Tag("Custom")
+                Tag(cardCountText(spread.cardCount))
+                Tag(stringResource(spread.difficulty.labelRes()))
+                if (isCustom) Tag(stringResource(R.string.spreads_tag_custom))
             }
         }
     }

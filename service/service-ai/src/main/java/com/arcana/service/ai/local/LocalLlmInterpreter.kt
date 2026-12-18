@@ -1,9 +1,11 @@
 package com.arcana.service.ai.local
 
+import android.content.Context
 import com.arcana.core.domain.model.AiBackendType
 import com.arcana.service.ai.InterpretationChunk
 import com.arcana.service.ai.InterpretationRequest
 import com.arcana.service.ai.ReadingScript
+import com.arcana.service.ai.R
 import com.arcana.service.ai.TarotInterpreter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -11,6 +13,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import java.io.IOException
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,6 +23,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class LocalLlmInterpreter @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val store: ModelStore,
     private val engine: LlamaEngine,
 ) : TarotInterpreter {
@@ -31,13 +35,13 @@ class LocalLlmInterpreter @Inject constructor(
 
     override fun interpret(request: InterpretationRequest): Flow<InterpretationChunk> = channelFlow {
         val (spec, file) = store.active() ?: run {
-            send(InterpretationChunk.Error("No reading model is installed. Get one in Settings."))
+            send(InterpretationChunk.Error(context.getString(R.string.local_error_no_model)))
             return@channelFlow
         }
-        send(InterpretationChunk.Status("Waking the model"))
+        send(InterpretationChunk.Status(context.getString(R.string.local_status_waking)))
         try {
             engine.converse(file) {
-                val script = ReadingScript.of(request)
+                val script = ReadingScript.of(request, chineseLanguage(), context.getString(R.string.prompt_summary_heading))
                 fun begin() = begin(script.system, spec.temperature, spec.topK, spec.topP, spec.repeatPenalty)
                 begin()
                 script.turns.forEachIndexed { i, turn ->
@@ -46,13 +50,13 @@ class LocalLlmInterpreter @Inject constructor(
                         // have been read, in a line each, instead of everything said about them.
                         begin()
                         user(script.promptFrom(i), reserve = turn.maxTokens)
-                    } ?: throw IOException("This spread is too large for the on-device model.")
+                    } ?: throw IOException(context.getString(R.string.local_error_too_large))
                     var left = waiting
                     while (left > 0) {
                         currentCoroutineContext().ensureActive()
                         left = feed(FEED_TOKENS)
                         // Only the first wait is long enough to be worth a bar: later turns are short.
-                        if (i == 0) send(InterpretationChunk.Status("Reading the cards", 1f - left.toFloat() / waiting))
+                        if (i == 0) send(InterpretationChunk.Status(context.getString(R.string.local_status_reading_cards), 1f - left.toFloat() / waiting))
                     }
                     send(InterpretationChunk.Text((if (i == 0) "" else "\n\n") + turn.heading + "\n"))
                     grammar(turn.grammar)
@@ -72,8 +76,15 @@ class LocalLlmInterpreter @Inject constructor(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Throwable) {
-            send(InterpretationChunk.Error(e.message ?: "The on-device model stopped unexpectedly.", e))
+            send(InterpretationChunk.Error(e.message ?: context.getString(R.string.local_error_stopped), e))
         }
+    }
+
+    private fun chineseLanguage(): String? {
+        val locale = context.resources.configuration.locales[0]
+        if (locale.language != "zh") return null
+        val traditional = locale.script == "Hant" || locale.country == "TW" || locale.country == "HK" || locale.country == "MO"
+        return if (traditional) "Traditional Chinese" else "Simplified Chinese"
     }
 
     private companion object {

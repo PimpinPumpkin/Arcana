@@ -45,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -70,10 +71,10 @@ fun CustomSpreadEditorScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (isEditing) "Edit spread" else "Create spread") },
+                title = { Text(if (isEditing) stringResource(R.string.custom_spread_edit_title) else stringResource(R.string.custom_spread_create_title)) },
                 navigationIcon = {
                     IconButton(onClick = { viewModel.requestBack(onBack) }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.spreads_back))
                     }
                 },
             )
@@ -81,7 +82,7 @@ fun CustomSpreadEditorScreen(
     ) { padding ->
         if (state.isLoading) {
             Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Loading…")
+                Text(stringResource(R.string.spreads_loading_short))
             }
             return@Scaffold
         }
@@ -97,21 +98,21 @@ fun CustomSpreadEditorScreen(
             OutlinedTextField(
                 value = state.name,
                 onValueChange = viewModel::setName,
-                label = { Text("Name") },
-                placeholder = { Text("e.g. Morning Reflection") },
+                label = { Text(stringResource(R.string.custom_spread_name_label)) },
+                placeholder = { Text(stringResource(R.string.custom_spread_name_placeholder)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
             OutlinedTextField(
                 value = state.description,
                 onValueChange = viewModel::setDescription,
-                label = { Text("Description (optional)") },
+                label = { Text(stringResource(R.string.custom_spread_description_label)) },
                 modifier = Modifier.fillMaxWidth(),
                 minLines = 2,
             )
 
             Text(
-                "Tap a cell to place a position. Cards stack if you tap a cell that's already occupied.",
+                stringResource(R.string.custom_spread_board_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -124,7 +125,7 @@ fun CustomSpreadEditorScreen(
 
             if (state.positions.isNotEmpty()) {
                 Text(
-                    "Positions (${state.positions.size})",
+                    stringResource(R.string.custom_spread_positions_title, state.positions.size),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -143,20 +144,20 @@ fun CustomSpreadEditorScreen(
                 enabled = state.name.isNotBlank() && state.positions.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(if (isEditing) "Save changes" else "Save spread")
+                Text(if (isEditing) stringResource(R.string.custom_spread_save_changes) else stringResource(R.string.custom_spread_save))
             }
         }
 
         if (state.showDiscardConfirm) {
             AlertDialog(
                 onDismissRequest = viewModel::cancelDiscard,
-                title = { Text("Discard changes?") },
-                text = { Text("You have unsaved changes to this spread. Going back now will lose them.") },
+                title = { Text(stringResource(R.string.custom_spread_discard_title)) },
+                text = { Text(stringResource(R.string.custom_spread_discard_message)) },
                 confirmButton = {
-                    TextButton(onClick = { viewModel.confirmDiscard(onBack) }) { Text("Discard") }
+                    TextButton(onClick = { viewModel.confirmDiscard(onBack) }) { Text(stringResource(R.string.custom_spread_discard)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = viewModel::cancelDiscard) { Text("Keep editing") }
+                    TextButton(onClick = viewModel::cancelDiscard) { Text(stringResource(R.string.custom_spread_keep_editing)) }
                 },
             )
         }
@@ -298,7 +299,7 @@ private fun PositionListRow(
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = position.label.ifBlank { "(no label)" },
+                    text = position.label.ifBlank { stringResource(R.string.custom_spread_no_label) },
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
                 )
@@ -320,10 +321,10 @@ private fun PositionListRow(
                 )
             }
             IconButton(onClick = onEdit) {
-                Icon(Icons.Default.Edit, contentDescription = "Edit")
+                Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.custom_spread_edit_desc))
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Close, contentDescription = "Delete")
+                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.custom_spread_delete_desc))
             }
         }
     }
@@ -344,7 +345,7 @@ private fun PositionEditorDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (draft.isNew) "Add position" else "Edit position ${draft.index}") },
+        title = { Text(if (draft.isNew) stringResource(R.string.custom_spread_add_position) else stringResource(R.string.custom_spread_edit_position, draft.index)) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
@@ -353,20 +354,20 @@ private fun PositionEditorDialog(
                 OutlinedTextField(
                     value = draft.label,
                     onValueChange = onLabelChange,
-                    label = { Text("Label (e.g. Past)") },
+                    label = { Text(stringResource(R.string.custom_spread_label_field)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = draft.meaning,
                     onValueChange = onMeaningChange,
-                    label = { Text("What this position represents") },
+                    label = { Text(stringResource(R.string.custom_spread_meaning_field)) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
                 )
 
                 Text(
-                    "Rotation",
+                    stringResource(R.string.custom_spread_rotation),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -382,7 +383,7 @@ private fun PositionEditorDialog(
                 }
 
                 Text(
-                    "Position on board",
+                    stringResource(R.string.custom_spread_position_on_board),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -404,15 +405,15 @@ private fun PositionEditorDialog(
         // Save is a filled button: as a text button it was easy to overlook in
         // the dialog's button row.
         confirmButton = {
-            Button(onClick = onSave, enabled = draft.label.isNotBlank()) { Text("Save") }
+            Button(onClick = onSave, enabled = draft.label.isNotBlank()) { Text(stringResource(R.string.custom_spread_dialog_save)) }
         },
         dismissButton = {
             Row {
                 if (onDelete != null) {
-                    TextButton(onClick = onDelete) { Text("Delete") }
+                    TextButton(onClick = onDelete) { Text(stringResource(R.string.custom_spread_dialog_delete)) }
                     Spacer(Modifier.width(4.dp))
                 }
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.spreads_cancel)) }
             }
         },
     )

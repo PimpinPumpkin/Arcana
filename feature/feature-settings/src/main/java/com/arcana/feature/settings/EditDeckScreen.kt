@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -83,15 +84,15 @@ fun EditDeckScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(state.deck?.name ?: "Edit deck") },
+                title = { Text(state.deck?.name ?: stringResource(R.string.edit_deck_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
                 actions = {
                     IconButton(onClick = { helpOpen = true }) {
-                        Icon(Icons.Outlined.Info, contentDescription = "About per-card editing")
+                        Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.edit_deck_about_desc))
                     }
                 },
             )
@@ -100,12 +101,12 @@ fun EditDeckScreen(
         when {
             state.isLoading -> {
                 Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Loading…")
+                    Text(stringResource(R.string.edit_deck_loading))
                 }
             }
             state.notFound -> {
                 Box(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Deck not found or can't be edited (bundled decks are read-only).")
+                    Text(stringResource(R.string.edit_deck_not_found))
                 }
             }
             else -> {
@@ -136,7 +137,7 @@ fun EditDeckScreen(
                     }
                     item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
                         Text(
-                            "Tap a card to pick an image for it. Long-press to revert to the text fallback.",
+                            stringResource(R.string.edit_deck_tap_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 4.dp),
@@ -165,22 +166,21 @@ fun EditDeckScreen(
         if (helpOpen) {
             AlertDialog(
                 onDismissRequest = { helpOpen = false },
-                title = { Text("Per-card editor") },
+                title = { Text(stringResource(R.string.edit_deck_help_title)) },
                 text = {
                     Column {
                         Text(
-                            "Replace any single card's image without re-importing the whole deck.",
+                            stringResource(R.string.edit_deck_help_body1),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         Text(
-                            "Tap a card to pick an image for it from your photos or files. " +
-                                "A card with no image shows its name instead.",
+                            stringResource(R.string.edit_deck_help_body2),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 8.dp),
                         )
                         Text(
-                            "Long-press a card with a custom image to revert it to the text fallback.",
+                            stringResource(R.string.edit_deck_help_body3),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 8.dp),
@@ -188,7 +188,7 @@ fun EditDeckScreen(
                     }
                 },
                 confirmButton = {
-                    TextButton(onClick = { helpOpen = false }) { Text("Got it") }
+                    TextButton(onClick = { helpOpen = false }) { Text(stringResource(R.string.edit_deck_help_got_it)) }
                 },
             )
         }
@@ -196,16 +196,16 @@ fun EditDeckScreen(
         pendingDeleteImage?.let { card ->
             AlertDialog(
                 onDismissRequest = { pendingDeleteImage = null },
-                title = { Text("Revert ${card.name}?") },
-                text = { Text("Removes the custom image for this one card. The card will render the text fallback.") },
+                title = { Text(stringResource(R.string.edit_deck_revert_title, card.name)) },
+                text = { Text(stringResource(R.string.edit_deck_revert_message)) },
                 confirmButton = {
                     TextButton(onClick = {
                         viewModel.deleteCardImage(card)
                         pendingDeleteImage = null
-                    }) { Text("Revert") }
+                    }) { Text(stringResource(R.string.edit_deck_revert_confirm)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingDeleteImage = null }) { Text("Cancel") }
+                    TextButton(onClick = { pendingDeleteImage = null }) { Text(stringResource(R.string.settings_action_cancel)) }
                 },
             )
         }
@@ -227,21 +227,21 @@ private fun DeckMetadataEditor(
         OutlinedTextField(
             value = name,
             onValueChange = onNameChange,
-            label = { Text("Deck name") },
+            label = { Text(stringResource(R.string.manage_decks_deck_name_label)) },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
         )
         OutlinedTextField(
             value = artist,
             onValueChange = onArtistChange,
-            label = { Text("Artist") },
+            label = { Text(stringResource(R.string.edit_deck_artist_label)) },
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
             singleLine = true,
         )
         OutlinedTextField(
             value = description,
             onValueChange = onDescriptionChange,
-            label = { Text("Description") },
+            label = { Text(stringResource(R.string.edit_deck_description_label)) },
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
             minLines = 2,
         )
@@ -250,7 +250,7 @@ private fun DeckMetadataEditor(
             enabled = isDirty,
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         ) {
-            Text(if (isDirty) "Save deck info" else "Saved")
+            Text(if (isDirty) stringResource(R.string.edit_deck_save) else stringResource(R.string.edit_deck_saved))
         }
     }
 }

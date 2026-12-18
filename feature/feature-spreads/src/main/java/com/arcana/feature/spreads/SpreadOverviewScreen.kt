@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -40,7 +41,8 @@ import com.arcana.core.domain.model.Position
 import com.arcana.core.domain.model.Spread
 import com.arcana.core.ui.components.SpreadBoard
 import com.arcana.core.ui.components.Tag
-import com.arcana.core.ui.util.cardCount
+import com.arcana.core.ui.util.cardCountText
+import com.arcana.core.ui.util.labelRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,7 +62,7 @@ fun SpreadOverviewScreen(
                 title = { Text(spread?.name ?: "") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.spreads_back))
                     }
                 },
             )
@@ -73,7 +75,7 @@ fun SpreadOverviewScreen(
                     .fillMaxSize(),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(if (state.isLoading) "Loading…" else "Spread not found")
+                Text(if (state.isLoading) stringResource(R.string.spreads_loading_short) else stringResource(R.string.spreads_not_found))
             }
             return@Scaffold
         }
@@ -95,8 +97,8 @@ fun SpreadOverviewScreen(
                         modifier = Modifier.padding(top = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Tag(cardCount(spread.cardCount))
-                        Tag(spread.difficulty.displayName)
+                        Tag(cardCountText(spread.cardCount))
+                        Tag(stringResource(spread.difficulty.labelRes()))
                     }
                 }
             }
@@ -117,7 +119,7 @@ fun SpreadOverviewScreen(
 
             item {
                 Text(
-                    text = "How to lay out this spread",
+                    text = stringResource(R.string.spreads_how_to_lay_out),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -130,7 +132,7 @@ fun SpreadOverviewScreen(
 
             item {
                 Text(
-                    text = "Practice tip",
+                    text = stringResource(R.string.spreads_practice_tip),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -157,14 +159,14 @@ fun SpreadOverviewScreen(
                             .fillMaxWidth(0.5f),
                     ) {
                         Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Text("  Log physical")
+                        Text(stringResource(R.string.spreads_action_log_physical))
                     }
                     Button(
                         onClick = { onPullDigital(spread.id) },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Text("  Pull digitally")
+                        Text(stringResource(R.string.spreads_action_pull_digital))
                     }
                 }
             }
@@ -205,12 +207,13 @@ private fun PositionRow(position: Position) {
 }
 
 
+@Composable
 private fun practiceTipFor(spread: Spread): String = when (spread.id) {
-    "celtic_cross" -> "With your physical deck: shuffle thoroughly, cut the deck three times, then lay out the first six cards in a cross pattern (1 over 2, 3 below, 4 left, 5 above, 6 right). The remaining four go in a vertical column to the right, bottom to top."
-    "horseshoe" -> "Shuffle, cut three times, then lay seven cards in an arc from lower-left to lower-right, with the apex at the top center."
-    "year_ahead" -> "Shuffle thoroughly. Lay 12 cards clockwise around an imaginary circle, starting at the top (Month 1 / January if doing a calendar reading)."
-    "relationship_5" -> "Shuffle while focusing on the connection. Lay cards 1–3 in a horizontal row (you, the bond, them), then 4 and 5 above as Strengths and Tensions."
-    "three_card_ppf", "three_card_sao", "three_card_mbs" -> "Shuffle and cut. Lay three cards left-to-right in the order shown above."
-    "one_card" -> "Shuffle slowly while holding your question. Cut the deck and draw the top card."
-    else -> "Shuffle while focusing on your question, cut the deck, then lay each card in the position shown above."
+    "celtic_cross" -> stringResource(R.string.spreads_practice_tip_celtic_cross)
+    "horseshoe" -> stringResource(R.string.spreads_practice_tip_horseshoe)
+    "year_ahead" -> stringResource(R.string.spreads_practice_tip_year_ahead)
+    "relationship_5" -> stringResource(R.string.spreads_practice_tip_relationship_5)
+    "three_card_ppf", "three_card_sao", "three_card_mbs" -> stringResource(R.string.spreads_practice_tip_three_card)
+    "one_card" -> stringResource(R.string.spreads_practice_tip_one_card)
+    else -> stringResource(R.string.spreads_practice_tip_default)
 }

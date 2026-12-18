@@ -8,4 +8,13 @@
     <string name="library_filter_cups">Cups</string>
     <string name="library_filter_swords">Swords</string>
     <string name="library_filter_pentacles">Pentacles</string>
+    <string name="library_loading">Loading deck…</string>
+    <string name="library_no_match">No cards match</string>
+    <string name="library_clear_search">Clear search</string>
+    <string name="card_detail_back">Back</string>
+    <string name="card_detail_loading">Loading…</string>
+    <string name="card_detail_not_found">Card not found</string>
+    <string name="card_detail_description">Description</string>
+    <string name="card_detail_upright">Upright</string>
+    <string name="card_detail_reversed">Reversed</string>
 </resources>
