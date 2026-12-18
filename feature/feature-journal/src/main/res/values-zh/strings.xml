@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journal_title">日志</string>
+    <string name="journal_empty_title">暂无保存的解读</string>
+    <string name="journal_empty_subtitle">抽取牌阵后，点击“保存”即可收录于此。</string>
+    <string name="journal_save_done">已保存 ✓</string>
+    <string name="journal_saved_message">已保存解读</string>
+    <string name="journal_saved_view">查看</string>
+    <string name="journal_log_reading">记录解读</string>
+    <string name="journal_empty_log_hint">也可点击下方按钮，记录一次实体抽牌。</string>
+    <string name="journal_delete_title">删除这条解读？</string>
+    <string name="journal_delete_message">%1$s，%2$s。删除后，牌面、解读和笔记将一并移除，且无法恢复。</string>
+    <string name="journal_delete_confirm">删除</string>
+    <string name="journal_keep">保留</string>
+    <string name="journal_delete_desc">删除这条解读</string>
+    <string name="journal_back">返回</string>
+    <string name="journal_detail_missing">该解读已从日志中移除。</string>
+    <string name="journal_detail_delete_message">删除后，牌面、解读和笔记将从日志中一并移除，且无法恢复。</string>
+    <string name="journal_action_stop">停止</string>
+    <string name="journal_action_interpret_again">重新解读</string>
+    <string name="journal_action_interpret">解读</string>
+    <string name="journal_notes_label">笔记</string>
+    <string name="journal_notes_support">输入时自动保存</string>
+    <string name="journal_writing">生成中</string>
+    <string name="journal_loading">加载中…</string>
+    <string name="journal_log_title">记录：%1$s</string>
+    <string name="journal_log_tap_hint">点击位置以指定抽到的牌，再次点击可切换正逆位或移除。</string>
+    <string name="journal_question_label">问题（选填）</string>
+    <string name="journal_notes_short_label">笔记</string>
+    <string name="journal_notes_placeholder">记下你的感受或想法</string>
+    <string name="journal_save_reading">保存解读</string>
+    <string name="journal_save_reading_progress">保存解读（已填 %1$d / %2$d）</string>
+    <string name="journal_reversed">逆位</string>
+    <string name="journal_flip_desc">切换正逆位</string>
+    <string name="journal_remove_card_desc">移除牌面</string>
+    <string name="journal_tap_to_add">点击添加</string>
+    <string name="journal_search_cards">搜索牌面…</string>
+    <string name="journal_clear_search">清除</string>
+    <string name="journal_notice_no_model">未安装解读模型，当前显示牌面自带牌义。</string>
+</resources>

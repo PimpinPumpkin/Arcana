@@ -8,12 +8,18 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,6 +66,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -67,10 +74,14 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -83,7 +94,10 @@ import com.arcana.core.ui.util.formatBytes
 import com.arcana.service.ai.InterpretationTone
 import com.arcana.service.ai.local.ModelSpec
 import com.arcana.service.ai.local.ModelStore
+import com.arcana.service.ai.local.summaryRes
+import com.arcana.service.ai.local.titleRes
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,19 +111,26 @@ fun ReadingFlowScreen(
     val modelStates by viewModel.modelStates.collectAsStateWithLifecycle()
     val spread = state.spread
     val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
+    val scope = rememberCoroutineScope()
+    val promptCopiedMessage = stringResource(R.string.spreads_prompt_copied)
 
+    val savedMessage = stringResource(R.string.spreads_reading_saved)
+    val viewLabel = stringResource(R.string.spreads_view)
     LaunchedEffect(state.savedReadingId) {
         val id = state.savedReadingId ?: return@LaunchedEffect
-        val result = snackbar.showSnackbar("Reading saved", actionLabel = "View", withDismissAction = true)
+        val result = snackbar.showSnackbar(savedMessage, actionLabel = viewLabel, withDismissAction = true)
         if (result == SnackbarResult.ActionPerformed) onSaved(id)
     }
 
     // Tell them when a model they started downloading from here is ready to use.
     var wasDownloading by remember { mutableStateOf(false) }
     val downloading = modelStates.values.any { it is ModelStore.State.Downloading || it is ModelStore.State.Verifying }
+    val modelReadyMessage = stringResource(R.string.spreads_model_ready)
     LaunchedEffect(downloading) {
         if (wasDownloading && !downloading && modelStates.values.any { it is ModelStore.State.Installed }) {
-            snackbar.showSnackbar("The reading model is ready. Tap Interpret again to use it.", withDismissAction = true)
+            snackbar.showSnackbar(modelReadyMessage, withDismissAction = true)
         }
         wasDownloading = downloading
     }
@@ -124,9 +145,9 @@ fun ReadingFlowScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(spread?.name ?: "Reading") },
+                title = { Text(spread?.name ?: stringResource(R.string.spreads_reading_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.spreads_back)) }
                 },
             )
         },
@@ -136,6 +157,17 @@ fun ReadingFlowScreen(
                 ReadingActions(
                     state = state,
                     onSave = viewModel::saveCurrentReading,
+                    onCopyPrompt = {
+                        val current = state.spread
+                        if (current != null) {
+                            clipboard.setText(
+                                AnnotatedString(
+                                    buildReadingPrompt(context, current, state.drawn, state.question, state.tone),
+                                ),
+                            )
+                            scope.launch { snackbar.showSnackbar(promptCopiedMessage) }
+                        }
+                    },
                     onInterpret = viewModel::onInterpretTapped,
                     onAgain = viewModel::requestInterpretation,
                     onStop = viewModel::stopInterpretation,
@@ -144,12 +176,17 @@ fun ReadingFlowScreen(
         },
     ) { padding ->
         when {
-            state.spreadNotFound -> Centered(padding, "This spread no longer exists.")
+            state.spreadNotFound -> Centered(padding, stringResource(R.string.spreads_spread_gone))
             spread == null -> Centered(padding, "")
             else -> AnimatedContent(
                 targetState = state.stage,
                 label = "reading-stage",
                 modifier = Modifier.padding(padding).fillMaxSize(),
+                transitionSpec = {
+                    (fadeIn(animationSpec = tween(110, delayMillis = 45)) +
+                        scaleIn(initialScale = 0.92f, animationSpec = tween(110, delayMillis = 45)))
+                        .togetherWith(fadeOut(animationSpec = tween(45)))
+                },
             ) { stage ->
                 when (stage) {
                     ReadingStage.QUESTION -> QuestionStage(
@@ -217,10 +254,10 @@ private fun InstallOfferDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Have readings written for you?") },
+        title = { Text(stringResource(R.string.spreads_install_offer_title)) },
         text = {
             Column {
-                Text("A small language model can write the reading on this phone. It is a one-time download, works with no connection after that, and nothing you ask ever leaves the phone. Times are for three cards on a mid-range phone from 2020.")
+                Text(stringResource(R.string.spreads_install_offer_message))
                 Spacer(Modifier.height(12.dp))
                 options.forEach { model ->
                     Card(
@@ -229,13 +266,13 @@ private fun InstallOfferDialog(
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                     ) {
                         Column(Modifier.padding(12.dp)) {
-                            Text("${model.title} · ${formatBytes(model.bytes)}", style = MaterialTheme.typography.titleSmall)
-                            Text(model.summary, style = MaterialTheme.typography.bodySmall)
+                            Text("${model.titleRes()?.let { stringResource(it) } ?: model.title} · ${formatBytes(model.bytes)}", style = MaterialTheme.typography.titleSmall)
+                            Text(model.summaryRes()?.let { stringResource(it) } ?: model.summary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
                 Text(
-                    "You can change or remove it in Settings.",
+                    stringResource(R.string.spreads_install_offer_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
@@ -243,7 +280,7 @@ private fun InstallOfferDialog(
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onNotNow) { Text("Not now") } },
+        dismissButton = { TextButton(onClick = onNotNow) { Text(stringResource(R.string.spreads_not_now)) } },
     )
 }
 
@@ -267,8 +304,8 @@ private fun QuestionStage(
         OutlinedTextField(
             value = state.question,
             onValueChange = onQuestionChange,
-            label = { Text("Your question (optional)") },
-            placeholder = { Text("What weighs on your mind?") },
+            label = { Text(stringResource(R.string.spreads_question_label)) },
+            placeholder = { Text(stringResource(R.string.spreads_question_placeholder)) },
             modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
             minLines = 2,
         )
@@ -276,22 +313,22 @@ private fun QuestionStage(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Allow reversed cards", modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.spreads_allow_reversed), modifier = Modifier.weight(1f))
             Switch(checked = state.allowReversed, onCheckedChange = onToggleReversed)
         }
-        Text("Tone of the reading", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+        Text(stringResource(R.string.spreads_tone_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
         // Wraps onto a second line on a narrow phone instead of running off the edge.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             InterpretationTone.entries.forEach { tone ->
                 FilterChip(
                     selected = state.tone == tone,
                     onClick = { onToneChange(tone) },
-                    label = { Text(tone.displayName) },
+                    label = { Text(stringResource(tone.labelRes())) },
                 )
             }
         }
         Button(onClick = onContinue, modifier = Modifier.fillMaxWidth().padding(top = 32.dp)) {
-            Text("Shuffle the deck")
+            Text(stringResource(R.string.spreads_shuffle_deck))
         }
     }
 }
@@ -305,7 +342,7 @@ private fun ShufflingStage() {
     ) {
         ShuffleAnimation()
         Text(
-            "Shuffling",
+            stringResource(R.string.spreads_shuffling),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 24.dp),
@@ -401,11 +438,11 @@ private fun ReadingText(state: ReadingFlowUiState, onRetry: () -> Unit, modifier
             MarkdownText(text = state.interpretation)
         }
         if (state.isInterpreting) {
-            WritingIndicator(status = state.status ?: "Writing", progress = state.progress, modifier = Modifier.padding(top = 8.dp))
+            WritingIndicator(status = state.status ?: stringResource(R.string.spreads_writing), progress = state.progress, modifier = Modifier.padding(top = 8.dp))
         }
         state.error?.let {
             Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 8.dp))
-            Button(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) { Text("Try again") }
+            Button(onClick = onRetry, modifier = Modifier.padding(top = 8.dp)) { Text(stringResource(R.string.spreads_try_again)) }
         }
     }
 }
@@ -414,6 +451,7 @@ private fun ReadingText(state: ReadingFlowUiState, onRetry: () -> Unit, modifier
 private fun ReadingActions(
     state: ReadingFlowUiState,
     onSave: () -> Unit,
+    onCopyPrompt: () -> Unit,
     onInterpret: () -> Unit,
     onAgain: () -> Unit,
     onStop: () -> Unit,
@@ -425,26 +463,58 @@ private fun ReadingActions(
             if (state.isInterpreting) LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(2.dp))
             Row(
                 modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedButton(onClick = onSave, enabled = !saved, modifier = Modifier.weight(1f)) {
-                    Text(if (saved) "Saved" else "Save")
+                OutlinedButton(
+                    onClick = onSave,
+                    enabled = !saved,
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                ) {
+                    Text(
+                        if (saved) stringResource(R.string.spreads_saved) else stringResource(R.string.spreads_save),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                OutlinedButton(
+                    onClick = onCopyPrompt,
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.spreads_copy_prompt),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 when {
-                    state.isInterpreting -> FilledTonalButton(onClick = onStop, modifier = Modifier.weight(1f)) {
+                    state.isInterpreting -> FilledTonalButton(
+                        onClick = onStop,
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                    ) {
                         Icon(Icons.Default.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Stop")
+                        Spacer(Modifier.width(4.dp))
+                        Text(stringResource(R.string.spreads_stop), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    state.interpretation.isBlank() -> Button(onClick = onInterpret, modifier = Modifier.weight(1f)) {
+                    state.interpretation.isBlank() -> Button(
+                        onClick = onInterpret,
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                    ) {
                         Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Interpret")
+                        Spacer(Modifier.width(4.dp))
+                        Text(stringResource(R.string.spreads_interpret), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    else -> FilledTonalButton(onClick = onAgain, modifier = Modifier.weight(1f)) {
+                    else -> FilledTonalButton(
+                        onClick = onAgain,
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                    ) {
                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("Again")
+                        Spacer(Modifier.width(4.dp))
+                        Text(stringResource(R.string.spreads_again), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -467,9 +537,9 @@ private fun DownloadBanner(spec: ModelSpec, state: ModelStore.State, onRetry: ()
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = when (state) {
-                            is ModelStore.State.Downloading -> "Getting the ${spec.title} model: ${formatBytes(state.doneBytes)} of ${formatBytes(state.totalBytes)}"
-                            is ModelStore.State.Verifying -> "Checking the ${spec.title} model"
-                            is ModelStore.State.Failed -> "${spec.title} model: ${state.message}"
+                            is ModelStore.State.Downloading -> stringResource(R.string.spreads_model_downloading, spec.titleRes()?.let { stringResource(it) } ?: spec.title, formatBytes(state.doneBytes), formatBytes(state.totalBytes))
+                            is ModelStore.State.Verifying -> stringResource(R.string.spreads_model_checking, spec.titleRes()?.let { stringResource(it) } ?: spec.title)
+                            is ModelStore.State.Failed -> stringResource(R.string.spreads_model_failed, spec.titleRes()?.let { stringResource(it) } ?: spec.title, state.message)
                             else -> ""
                         },
                         style = MaterialTheme.typography.bodyMedium,
@@ -477,8 +547,8 @@ private fun DownloadBanner(spec: ModelSpec, state: ModelStore.State, onRetry: ()
                         modifier = Modifier.weight(1f),
                     )
                     when (state) {
-                        is ModelStore.State.Downloading -> TextButton(onClick = onPause) { Text("Pause") }
-                        is ModelStore.State.Failed -> TextButton(onClick = onRetry) { Text("Retry") }
+                        is ModelStore.State.Downloading -> TextButton(onClick = onPause) { Text(stringResource(R.string.spreads_pause)) }
+                        is ModelStore.State.Failed -> TextButton(onClick = onRetry) { Text(stringResource(R.string.spreads_retry)) }
                         else -> Unit
                     }
                 }

@@ -1,5 +1,6 @@
 package com.arcana.core.ui.components
 
+import com.arcana.core.ui.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -210,7 +212,7 @@ private fun ReversedBadge(size: Dp) {
         ) {
             Icon(
                 imageVector = Icons.Default.ArrowDownward,
-                contentDescription = "Reversed",
+                contentDescription = stringResource(R.string.tarot_card_reversed),
                 tint = Color.White,
                 modifier = Modifier.size(size * 0.7f),
             )

@@ -1,5 +1,8 @@
 package com.arcana.app.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -47,6 +50,7 @@ fun MainTabsScreen(
     onLogPhysicalReading: () -> Unit,
     onCreateCustomSpread: () -> Unit,
     onEditCustomSpread: (spreadId: String) -> Unit,
+    onDisplayLanguage: () -> Unit,
     onManageDecks: () -> Unit,
     onBackupRestore: () -> Unit,
 ) {
@@ -98,6 +102,10 @@ fun MainTabsScreen(
                 // The bar below already sits above the system navigation; tell the tabs so.
                 .consumeWindowInsets(padding)
                 .fillMaxSize(),
+            enterTransition = { fadeIn(animationSpec = tween(350)) },
+            exitTransition = { fadeOut(animationSpec = tween(350)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(350)) },
+            popExitTransition = { fadeOut(animationSpec = tween(350)) },
         ) {
             composable(Routes.LIBRARY) { LibraryScreen(onCardClick = onCardClick) }
             composable(Routes.SPREADS) {
@@ -115,6 +123,7 @@ fun MainTabsScreen(
             }
             composable(Routes.SETTINGS) {
                 SettingsScreen(
+                    onDisplayLanguage = onDisplayLanguage,
                     onManageDecks = onManageDecks,
                     onBackupRestore = onBackupRestore,
                     onWhatsNew = if (notes != null) ({ showNotes = true }) else null,

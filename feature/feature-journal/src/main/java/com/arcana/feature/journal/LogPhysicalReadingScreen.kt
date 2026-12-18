@@ -86,10 +86,10 @@ fun LogPhysicalReadingScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(spread?.let { "Log: ${it.name}" } ?: "Log a reading") },
+                title = { Text(spread?.let { stringResource(R.string.journal_log_title, it.name) } ?: stringResource(R.string.journal_log_reading)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.journal_back))
                     }
                 },
             )
@@ -102,7 +102,7 @@ fun LogPhysicalReadingScreen(
                     .padding(padding)
                     .fillMaxSize(),
                 contentAlignment = Alignment.Center,
-            ) { Text("Loading…") }
+            ) { Text(stringResource(R.string.journal_loading)) }
             return@Scaffold
         }
 
@@ -114,7 +114,7 @@ fun LogPhysicalReadingScreen(
         ) {
             item {
                 Text(
-                    "Tap each position to assign the card you drew. Tap again to change orientation or remove it.",
+                    stringResource(R.string.journal_log_tap_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(16.dp),
@@ -140,7 +140,7 @@ fun LogPhysicalReadingScreen(
                 OutlinedTextField(
                     value = state.question,
                     onValueChange = viewModel::onQuestionChanged,
-                    label = { Text("Question (optional)") },
+                    label = { Text(stringResource(R.string.journal_question_label)) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -152,8 +152,8 @@ fun LogPhysicalReadingScreen(
                 OutlinedTextField(
                     value = state.notes,
                     onValueChange = viewModel::onNotesChanged,
-                    label = { Text("Notes") },
-                    placeholder = { Text("What came up for you?") },
+                    label = { Text(stringResource(R.string.journal_notes_short_label)) },
+                    placeholder = { Text(stringResource(R.string.journal_notes_placeholder)) },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -174,8 +174,8 @@ fun LogPhysicalReadingScreen(
                     Text(
                         when {
                             isSaved -> stringResource(R.string.journal_save_done)
-                            viewModel.isComplete -> "Save reading"
-                            else -> "Save reading ($filled / $total filled)"
+                            viewModel.isComplete -> stringResource(R.string.journal_save_reading)
+                            else -> stringResource(R.string.journal_save_reading_progress, filled, total)
                         },
                     )
                 }
@@ -266,7 +266,7 @@ private fun PositionEditorRow(
                                 .padding(horizontal = 4.dp, vertical = 1.dp),
                         ) {
                             Text(
-                                "Reversed",
+                                stringResource(R.string.journal_reversed),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = androidx.compose.ui.graphics.Color.White,
                             )
@@ -277,11 +277,11 @@ private fun PositionEditorRow(
                     IconButton(onClick = onFlipOrientation) {
                         Icon(
                             Icons.Default.FlipCameraAndroid,
-                            contentDescription = "Flip orientation",
+                            contentDescription = stringResource(R.string.journal_flip_desc),
                         )
                     }
                     IconButton(onClick = onClear) {
-                        Icon(Icons.Default.Close, contentDescription = "Remove card")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.journal_remove_card_desc))
                     }
                 }
             }
@@ -306,7 +306,7 @@ private fun EmptySlot(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            "Tap to add",
+            stringResource(R.string.journal_tap_to_add),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -329,12 +329,12 @@ private fun CardPickerSheet(
         OutlinedTextField(
             value = query,
             onValueChange = onQueryChange,
-            placeholder = { Text("Search cards…") },
+            placeholder = { Text(stringResource(R.string.journal_search_cards)) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = {
                 if (query.isNotEmpty()) {
                     IconButton(onClick = { onQueryChange("") }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear")
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.journal_clear_search))
                     }
                 }
             },

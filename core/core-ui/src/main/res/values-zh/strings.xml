@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="suit_wands">权杖</string>
+    <string name="suit_cups">圣杯</string>
+    <string name="suit_swords">宝剑</string>
+    <string name="suit_pentacles">星币</string>
+
+    <string name="element_fire">火</string>
+    <string name="element_water">水</string>
+    <string name="element_air">风</string>
+    <string name="element_earth">土</string>
+    <string name="element_spirit">灵</string>
+
+    <string name="rank_ace">王牌</string>
+    <string name="rank_two">二</string>
+    <string name="rank_three">三</string>
+    <string name="rank_four">四</string>
+    <string name="rank_five">五</string>
+    <string name="rank_six">六</string>
+    <string name="rank_seven">七</string>
+    <string name="rank_eight">八</string>
+    <string name="rank_nine">九</string>
+    <string name="rank_ten">十</string>
+    <string name="rank_page">侍从</string>
+    <string name="rank_knight">骑士</string>
+    <string name="rank_queen">王后</string>
+    <string name="rank_king">国王</string>
+
+    <string name="difficulty_beginner">入门</string>
+    <string name="difficulty_intermediate">进阶</string>
+    <string name="difficulty_advanced">高级</string>
+
+    <string name="reading_kind_digital">电子抽牌</string>
+    <string name="reading_kind_physical">实体抽牌</string>
+
+    <string name="arcana_minor_label">%2$s%1$s</string>
+
+    <string name="tarot_card_reversed">逆位</string>
+    <string name="zoomable_close">关闭</string>
+
+    <plurals name="card_count">
+        <item quantity="other">%d 张牌</item>
+    </plurals>
+</resources>

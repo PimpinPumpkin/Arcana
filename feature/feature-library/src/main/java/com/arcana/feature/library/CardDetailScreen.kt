@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -39,6 +40,8 @@ import com.arcana.core.ui.components.Tag
 import com.arcana.core.ui.components.TarotCardView
 import com.arcana.core.ui.components.ZoomableCardImage
 import com.arcana.core.ui.theme.ArcanaColors
+import com.arcana.core.ui.util.label
+import com.arcana.core.ui.util.labelRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,7 +59,7 @@ fun CardDetailScreen(
                 title = { Text(state.card?.name ?: "") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.card_detail_back))
                     }
                 },
             )
@@ -65,7 +68,7 @@ fun CardDetailScreen(
         val card = state.card
         if (card == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(if (state.isLoading) "Loading…" else "Card not found")
+                Text(if (state.isLoading) stringResource(R.string.card_detail_loading) else stringResource(R.string.card_detail_not_found))
             }
             return@Scaffold
         }
@@ -99,7 +102,7 @@ fun CardDetailScreen(
                 }
             }
             Text(
-                text = card.arcana.displayLabel,
+                text = card.arcana.label(),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 12.dp),
@@ -113,14 +116,14 @@ fun CardDetailScreen(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
 
-            SectionHeader(text = "Description")
+            SectionHeader(text = stringResource(R.string.card_detail_description))
             Text(text = card.description, style = MaterialTheme.typography.bodyLarge)
 
-            SectionHeader(text = "Upright", color = ArcanaColors.UprightRibbon)
+            SectionHeader(text = stringResource(R.string.card_detail_upright), color = ArcanaColors.UprightRibbon)
             KeywordRow(card.keywordsUpright)
             Text(text = card.uprightMeaning, style = MaterialTheme.typography.bodyLarge)
 
-            SectionHeader(text = "Reversed", color = ArcanaColors.ReversedRibbon)
+            SectionHeader(text = stringResource(R.string.card_detail_reversed), color = ArcanaColors.ReversedRibbon)
             KeywordRow(card.keywordsReversed)
             Text(text = card.reversedMeaning, style = MaterialTheme.typography.bodyLarge)
         }
@@ -137,7 +140,7 @@ private fun FactsRow(card: Card) {
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        card.element?.let { Tag(it.displayName) }
+        card.element?.let { Tag(stringResource(it.labelRes())) }
         card.astrology?.let { Tag(it) }
         card.numerology?.let { Tag(it) }
     }

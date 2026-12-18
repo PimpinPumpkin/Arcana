@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 /**
@@ -26,7 +27,12 @@ object WhatsNew {
     private const val SEEN = "whatsnew_seen_code"
 
     fun notes(context: Context): List<String>? = runCatching {
-        context.assets.open("whatsnew.txt").bufferedReader().readLines().map { it.removePrefix("- ").trim() }.filter { it.isNotEmpty() }
+        val language = context.resources.configuration.locales[0].language
+        val localized = if (language.isNotBlank() && language != "en") {
+            runCatching { context.assets.open("whatsnew_$language.txt") }.getOrNull()
+        } else null
+        (localized ?: context.assets.open("whatsnew.txt")).bufferedReader().readLines()
+            .map { it.removePrefix("- ").trim() }.filter { it.isNotEmpty() }
     }.getOrNull()?.takeIf { it.isNotEmpty() }
 
     /** True once per update. Never on a fresh install, when everything is new and none of it is news. */
@@ -48,8 +54,8 @@ fun WhatsNewSheet(notes: List<String>, onDismiss: () -> Unit) {
         containerColor = colors.surfaceContainerLow,
     ) {
         Column(Modifier.padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
-            Text("What's new", style = MaterialTheme.typography.headlineSmall)
-            Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            Text(stringResource(R.string.whats_new_title), style = MaterialTheme.typography.headlineSmall)
+            Text(stringResource(R.string.whats_new_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
             Spacer(Modifier.height(16.dp))
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
                 for (note in notes) {
@@ -57,7 +63,7 @@ fun WhatsNewSheet(notes: List<String>, onDismiss: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text("Got it") }
+            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth().height(56.dp)) { Text(stringResource(R.string.whats_new_got_it)) }
         }
     }
 }

@@ -49,6 +49,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -85,15 +86,15 @@ fun ManageDecksScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Manage decks") },
+                title = { Text(stringResource(R.string.manage_decks_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
                 actions = {
                     IconButton(onClick = { helpOpen = true }) {
-                        Icon(Icons.Outlined.Info, contentDescription = "About custom decks")
+                        Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.manage_decks_about_desc))
                     }
                 },
             )
@@ -124,13 +125,13 @@ fun ManageDecksScreen(
                         )
                         Column(modifier = Modifier.padding(start = 12.dp)) {
                             Text(
-                                "Import a deck from a folder",
+                                stringResource(R.string.manage_decks_import_folder_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                             )
                             Text(
-                                "A folder of card images, each named for its card.",
+                                stringResource(R.string.manage_decks_import_folder_hint),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f),
                             )
@@ -156,13 +157,13 @@ fun ManageDecksScreen(
                         )
                         Column(modifier = Modifier.padding(start = 12.dp)) {
                             Text(
-                                "Import a deck from a ZIP",
+                                stringResource(R.string.manage_decks_import_zip_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
                             Text(
-                                "A deck exported from Arcana, or any ZIP of card images. It is added as a new deck.",
+                                stringResource(R.string.manage_decks_import_zip_hint),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f),
                             )
@@ -198,17 +199,16 @@ fun ManageDecksScreen(
                     viewModel.dismissImportResult()
                     importDialogOpen = false
                 },
-                title = { Text("Imported \"${state.decks.firstOrNull { it.id == result.deckId }?.name ?: "deck"}\"") },
+                title = { Text(stringResource(R.string.manage_decks_imported_title, state.decks.firstOrNull { it.id == result.deckId }?.name ?: "deck")) },
                 text = {
                     Column {
                         Text(
-                            "Matched ${result.matched} of ${result.total} cards.",
+                            stringResource(R.string.manage_decks_matched, result.matched, result.total),
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         if (result.missingRefs.isNotEmpty()) {
                             Text(
-                                "A card with no image shows its name instead. " +
-                                    "You can give it one in Edit deck.",
+                                stringResource(R.string.manage_decks_missing_note),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(top = 8.dp),
@@ -221,13 +221,13 @@ fun ManageDecksScreen(
                         viewModel.dismissImportResult()
                         importDialogOpen = false
                         onEditDeck(result.deckId)
-                    }) { Text("Edit deck") }
+                    }) { Text(stringResource(R.string.manage_decks_edit_deck_button)) }
                 },
                 dismissButton = {
                     TextButton(onClick = {
                         viewModel.dismissImportResult()
                         importDialogOpen = false
-                    }) { Text("Done") }
+                    }) { Text(stringResource(R.string.settings_action_done)) }
                 },
             )
         }
@@ -235,10 +235,10 @@ fun ManageDecksScreen(
         state.importError?.let { msg ->
             AlertDialog(
                 onDismissRequest = viewModel::dismissImportResult,
-                title = { Text("Import failed") },
+                title = { Text(stringResource(R.string.settings_import_failed)) },
                 text = { Text(msg) },
                 confirmButton = {
-                    TextButton(onClick = viewModel::dismissImportResult) { Text("OK") }
+                    TextButton(onClick = viewModel::dismissImportResult) { Text(stringResource(R.string.settings_action_ok)) }
                 },
             )
         }
@@ -246,15 +246,15 @@ fun ManageDecksScreen(
         state.pendingDelete?.let { deck ->
             AlertDialog(
                 onDismissRequest = viewModel::cancelDelete,
-                title = { Text("Delete \"${deck.name}\"?") },
+                title = { Text(stringResource(R.string.manage_decks_delete_title, deck.name)) },
                 text = {
-                    Text("This removes the deck and its images from the phone. Saved readings keep working and show with the bundled deck.")
+                    Text(stringResource(R.string.manage_decks_delete_message))
                 },
                 confirmButton = {
-                    TextButton(onClick = viewModel::confirmDelete) { Text("Delete") }
+                    TextButton(onClick = viewModel::confirmDelete) { Text(stringResource(R.string.settings_action_delete)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = viewModel::cancelDelete) { Text("Cancel") }
+                    TextButton(onClick = viewModel::cancelDelete) { Text(stringResource(R.string.settings_action_cancel)) }
                 },
             )
         }
@@ -262,10 +262,10 @@ fun ManageDecksScreen(
         state.exportSuccess?.let { msg ->
             AlertDialog(
                 onDismissRequest = viewModel::dismissExportSuccess,
-                title = { Text("Deck exported") },
-                text = { Text("$msg Anyone with Arcana can add it with \"Import a deck from a ZIP\".") },
+                title = { Text(stringResource(R.string.manage_decks_exported_title)) },
+                text = { Text(stringResource(R.string.manage_decks_exported_message, msg)) },
                 confirmButton = {
-                    TextButton(onClick = viewModel::dismissExportSuccess) { Text("Done") }
+                    TextButton(onClick = viewModel::dismissExportSuccess) { Text(stringResource(R.string.settings_action_done)) }
                 },
             )
         }
@@ -307,22 +307,22 @@ private fun DeckRow(
                     modifier = Modifier.padding(top = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Tag(if (deck.isBundled) "Bundled" else "Custom")
+                    Tag(if (deck.isBundled) stringResource(R.string.manage_decks_tag_bundled) else stringResource(R.string.manage_decks_tag_custom))
                 }
             }
             if (onExportZip != null) {
                 IconButton(onClick = onExportZip) {
-                    Icon(Icons.Default.FileDownload, contentDescription = "Export deck as ZIP")
+                    Icon(Icons.Default.FileDownload, contentDescription = stringResource(R.string.manage_decks_export_desc))
                 }
             }
             if (onEdit != null) {
                 IconButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = "Edit deck")
+                    Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.manage_decks_edit_desc))
                 }
             }
             if (onDelete != null) {
                 IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Close, contentDescription = "Delete deck")
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.manage_decks_delete_desc))
                 }
             }
             RadioButton(selected = selected, onClick = onSelect)
@@ -347,12 +347,11 @@ private fun ImportDeckDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Import deck") },
+        title = { Text(stringResource(R.string.manage_decks_import_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    "Pick a folder of card images. Each file is named for its card, like \"The Fool\", \"Queen of Cups\" or \"wands_05\", as a JPEG, PNG or WebP. " +
-                        "A card with no image shows its name instead, and can be given one later in Edit deck.",
+                    stringResource(R.string.manage_decks_import_dialog_message),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 12.dp),
@@ -360,21 +359,21 @@ private fun ImportDeckDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Deck name") },
+                    label = { Text(stringResource(R.string.manage_decks_deck_name_label)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = artist,
                     onValueChange = { artist = it },
-                    label = { Text("Artist (optional)") },
+                    label = { Text(stringResource(R.string.manage_decks_artist_label)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     singleLine = true,
                 )
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Description (optional)") },
+                    label = { Text(stringResource(R.string.manage_decks_description_label)) },
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     minLines = 2,
                 )
@@ -382,7 +381,7 @@ private fun ImportDeckDialog(
                     onClick = { folderPicker.launch(null) },
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                 ) {
-                    Text(pickedUri?.lastPathSegment?.let { "Folder: …${it.takeLast(30)}" } ?: "Pick folder")
+                    Text(pickedUri?.lastPathSegment?.let { stringResource(R.string.manage_decks_folder_picked, it.takeLast(30)) } ?: stringResource(R.string.manage_decks_pick_folder))
                 }
                 if (isImporting) {
                     Row(
@@ -394,7 +393,7 @@ private fun ImportDeckDialog(
                             strokeWidth = 2.5.dp,
                         )
                         Text(
-                            "Importing…",
+                            stringResource(R.string.manage_decks_importing),
                             modifier = Modifier.padding(start = 10.dp),
                             style = MaterialTheme.typography.bodyMedium,
                         )
@@ -409,10 +408,10 @@ private fun ImportDeckDialog(
                     val uri = pickedUri ?: return@TextButton
                     onImport(uri, name.trim(), artist.trim(), description.trim())
                 },
-            ) { Text("Import") }
+            ) { Text(stringResource(R.string.manage_decks_import_button)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !isImporting) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !isImporting) { Text(stringResource(R.string.settings_action_cancel)) }
         },
     )
 }
@@ -421,34 +420,28 @@ private fun ImportDeckDialog(
 private fun HelpDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Custom decks") },
+        title = { Text(stringResource(R.string.manage_decks_help_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                HelpHeading("A whole deck at once")
+                HelpHeading(stringResource(R.string.manage_decks_help_import_heading))
                 HelpText(
-                    "Import a folder or a ZIP of images. Arcana reads which card each one is from its file name, so name each file for its card. All of these work:\n\n" +
-                        "  • The Fool, The High Priestess, Wheel of Fortune\n" +
-                        "  • Queen of Cups, 10 of Swords, Ace of Pentacles\n" +
-                        "  • wands_05, Cups11, pents14 (11 to 14 are page, knight, queen, king)\n" +
-                        "  • major_16 for a trump with no name on it\n" +
-                        "  • back, for the card back\n\n" +
-                        "JPEG, PNG and WebP all work. Very large images are scaled down as they come in. A card with no image shows its name instead.",
+                    stringResource(R.string.manage_decks_help_import_body),
                 )
-                HelpHeading("One card at a time")
-                HelpText("The pencil beside a custom deck opens it card by card. Tap a card to give it an image or swap the one it has. The bundled deck cannot be changed.")
-                HelpHeading("Sharing a deck")
+                HelpHeading(stringResource(R.string.manage_decks_help_single_heading))
+                HelpText(stringResource(R.string.manage_decks_help_single_body))
+                HelpHeading(stringResource(R.string.manage_decks_help_sharing_heading))
                 HelpText(
-                    "The download icon beside a custom deck saves it as one ZIP. Anyone with Arcana can add it with \"Import a deck from a ZIP\". An import is always added as a new deck and never replaces one you have.",
+                    stringResource(R.string.manage_decks_help_sharing_body),
                 )
                 Text(
-                    "Imported decks are stored inside the app and are removed if it is uninstalled. Export any you cannot replace.",
+                    stringResource(R.string.manage_decks_help_footnote),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Got it") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.manage_decks_help_got_it)) }
         },
     )
 }

@@ -1,5 +1,6 @@
 package com.arcana.feature.journal
 
+import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -16,6 +17,7 @@ import com.arcana.service.ai.InterpretationChunk
 import com.arcana.service.ai.InterpretationRequest
 import com.arcana.service.ai.InterpreterRegistry
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -45,6 +47,7 @@ data class JournalDetailUiState(
 
 @HiltViewModel
 class JournalDetailViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     saved: SavedStateHandle,
     private val readingRepository: ReadingRepository,
     private val spreadRepository: SpreadRepository,
@@ -131,7 +134,7 @@ class JournalDetailViewModel @Inject constructor(
             val ai = settingsRepository.ai.first()
             val interpreter = interpreterRegistry.activeInterpreter()
             val fellBack = ai.backendType != AiBackendType.RULE_BASED && interpreter.type == AiBackendType.RULE_BASED
-            _state.update { it.copy(notice = if (fellBack) "No reading model is installed yet, so this is the cards' own meanings." else null) }
+            _state.update { it.copy(notice = if (fellBack) context.getString(R.string.journal_notice_no_model) else null) }
             val request = InterpretationRequest(spread = spread, drawnCards = reading.drawnCards, question = reading.question)
             interpreter.interpret(request).collect { chunk ->
                 when (chunk) {

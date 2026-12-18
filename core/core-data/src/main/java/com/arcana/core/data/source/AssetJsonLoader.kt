@@ -2,6 +2,7 @@ package com.arcana.core.data.source
 
 import android.content.Context
 import com.arcana.core.common.DispatcherProvider
+import com.arcana.core.data.util.AppLanguage
 import com.arcana.core.domain.model.Arcana
 import com.arcana.core.domain.model.Card
 import com.arcana.core.domain.model.Element
@@ -13,6 +14,9 @@ import com.arcana.core.domain.model.SpreadDifficulty
 import com.arcana.core.domain.model.SpreadLayout
 import com.arcana.core.domain.model.Suit
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
@@ -25,16 +29,32 @@ class AssetJsonLoader @Inject constructor(
 ) {
     private val json = Json { ignoreUnknownKeys = true }
 
+    /** The app language in effect; emits again whenever it is switched. */
+    val languageFlow: Flow<String> = AppLanguage.languageVersion
+        .map { currentLanguage() }
+        .distinctUntilChanged()
+
     suspend fun loadCards(): List<Card> = withContext(dispatchers.io) {
-        val raw = context.assets.open(CARDS_ASSET).bufferedReader().use { it.readText() }
+        val raw = readAsset(CARDS_ASSET)
         val catalog = json.decodeFromString<CardCatalogDto>(raw)
         catalog.cards.map { it.toDomain() }
     }
 
     suspend fun loadSpreads(): List<Spread> = withContext(dispatchers.io) {
-        val raw = context.assets.open(SPREADS_ASSET).bufferedReader().use { it.readText() }
+        val raw = readAsset(SPREADS_ASSET)
         val catalog = json.decodeFromString<SpreadCatalogDto>(raw)
         catalog.spreads.map { it.toDomain() }
+    }
+
+    fun currentLanguage(): String = AppLanguage.currentLanguageCode(context)
+
+    private fun readAsset(name: String): String {
+        val language = currentLanguage()
+        val localized = if (language.isNotBlank() && language != "en") {
+            "${name.substringBeforeLast('.')}_$language.${name.substringAfterLast('.')}"
+        } else null
+        val stream = localized?.let { runCatching { context.assets.open(it) }.getOrNull() } ?: context.assets.open(name)
+        return stream.bufferedReader().use { it.readText() }
     }
 
     private fun CardDto.toDomain(): Card = Card(

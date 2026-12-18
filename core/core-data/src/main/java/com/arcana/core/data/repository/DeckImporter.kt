@@ -9,6 +9,7 @@ import android.os.Build
 import android.provider.OpenableColumns
 import androidx.documentfile.provider.DocumentFile
 import com.arcana.core.common.DispatcherProvider
+import com.arcana.core.data.R
 import com.arcana.core.data.repository.CustomDeckStore.Companion.isImage
 import com.arcana.core.domain.model.Card
 import com.arcana.core.domain.model.CardFileNames
@@ -61,7 +62,7 @@ class DeckImporter @Inject constructor(
             try {
                 val cards = cardRepository.getAllCards()
                 val tree = DocumentFile.fromTreeUri(context, folderTreeUri)
-                    ?: return@withContext Result.Failed("Could not open that folder.")
+                    ?: return@withContext Result.Failed(context.getString(R.string.deck_import_error_open_folder))
                 val matched = HashSet<String>()
                 for (doc in tree.listFiles()) {
                     val name = doc.name ?: continue
@@ -70,10 +71,10 @@ class DeckImporter @Inject constructor(
                     val saved = context.contentResolver.openInputStream(doc.uri)?.use { saveImage(it, staging, key) } ?: false
                     if (saved && key != BACK) matched += key
                 }
-                if (matched.isEmpty()) return@withContext Result.Failed(NOTHING_FOUND)
+                if (matched.isEmpty()) return@withContext Result.Failed(context.getString(R.string.deck_import_error_no_match))
                 finish(staging, deckName.ifBlank { "Imported deck" }, artist.ifBlank { "Unknown" }, description, "User-imported", matched, cards)
             } catch (e: Exception) {
-                Result.Failed("Import failed: ${e.message ?: e::class.java.simpleName}")
+                Result.Failed(context.getString(R.string.deck_import_error_failed, e.message ?: e::class.java.simpleName))
             } finally {
                 staging.deleteRecursively()
             }
@@ -100,7 +101,7 @@ class DeckImporter @Inject constructor(
     suspend fun exportToZip(deckId: String, outputUri: Uri): Result = withContext(dispatchers.io) {
         try {
             val files = store.deckDir(deckId).listFiles().orEmpty().filter { it.isFile && (it.name == CustomDeckStore.MANIFEST || it.name.isImage()) }
-            if (files.isEmpty()) return@withContext Result.Failed("This deck has nothing to export.")
+            if (files.isEmpty()) return@withContext Result.Failed(context.getString(R.string.deck_export_error_empty))
             context.contentResolver.openOutputStream(outputUri, "wt")?.use { out ->
                 ZipOutputStream(out.buffered()).use { zip ->
                     for (f in files) {
@@ -109,10 +110,10 @@ class DeckImporter @Inject constructor(
                         zip.closeEntry()
                     }
                 }
-            } ?: return@withContext Result.Failed("Could not open the file to write to.")
+            } ?: return@withContext Result.Failed(context.getString(R.string.deck_export_error_open))
             Result.Success(deckId, matched = files.count { it.name.isImage() }, total = files.size, missingRefs = emptyList())
         } catch (e: Exception) {
-            Result.Failed("Export failed: ${e.message ?: e::class.java.simpleName}")
+            Result.Failed(context.getString(R.string.deck_export_error_failed, e.message ?: e::class.java.simpleName))
         }
     }
 
@@ -142,15 +143,15 @@ class DeckImporter @Inject constructor(
                             if (key != null && saveImage(limited, staging, key) && key != BACK) matched += key
                         }
                         total += limited.count
-                        if (total > MAX_TOTAL_BYTES) throw IOException("The archive is too large.")
+                        if (total > MAX_TOTAL_BYTES) throw IOException(context.getString(R.string.deck_import_error_archive_too_large))
                     }
                 }
-            } ?: return@withContext Result.Failed("Could not open that file.")
-            if (matched.isEmpty()) return@withContext Result.Failed(NOTHING_FOUND)
+            } ?: return@withContext Result.Failed(context.getString(R.string.deck_import_error_open_file))
+            if (matched.isEmpty()) return@withContext Result.Failed(context.getString(R.string.deck_import_error_no_match))
             val name = details?.name ?: displayName(zipUri)?.substringBeforeLast('.') ?: "Imported deck"
             finish(staging, name, details?.artist ?: "Unknown", details?.description.orEmpty(), "Imported (ZIP)", matched, cards)
         } catch (e: Exception) {
-            Result.Failed("Import failed: ${e.message ?: e::class.java.simpleName}")
+            Result.Failed(context.getString(R.string.deck_import_error_failed, e.message ?: e::class.java.simpleName))
         } finally {
             staging.deleteRecursively()
         }
@@ -179,7 +180,7 @@ class DeckImporter @Inject constructor(
         val names = cards.map(::key).toSet()
         val deckId = store.newDeckId(name)
         val dir = store.deckDir(deckId)
-        if (!staging.renameTo(dir)) return Result.Failed("Could not save the deck.")
+        if (!staging.renameTo(dir)) return Result.Failed(context.getString(R.string.deck_import_error_save))
         store.writeManifest(
             DeckArt(
                 id = deckId,
@@ -269,7 +270,7 @@ class DeckImporter @Inject constructor(
     }.getOrNull()
 
     /** Reads at most [limit] bytes of one archive entry and counts them. Never closes the archive. */
-    private class Limited(private val source: InputStream, private val limit: Long) : InputStream() {
+    private inner class Limited(private val source: InputStream, private val limit: Long) : InputStream() {
         var count = 0L
             private set
 
@@ -287,7 +288,7 @@ class DeckImporter @Inject constructor(
 
         private fun bump(n: Int) {
             count += n
-            if (count > limit) throw IOException("A file in the archive is too large.")
+            if (count > limit) throw IOException(context.getString(R.string.deck_import_error_file_too_large))
         }
 
         override fun close() = Unit
@@ -295,7 +296,6 @@ class DeckImporter @Inject constructor(
 
     private companion object {
         const val BACK = "back"
-        const val NOTHING_FOUND = "None of the images there could be matched to a card. Name each file for its card, like \"The Fool\", \"Queen of Cups\" or \"wands_05\"."
         const val SHRINK_ABOVE = 2000
         const val SHRINK_ABOVE_BYTES = 2L * 1024 * 1024
         const val MAX_EDGE = 1600

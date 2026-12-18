@@ -45,7 +45,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.arcana.core.domain.model.Reading
 import com.arcana.core.domain.model.ReadingKind
-import com.arcana.core.ui.util.cardCount
+import com.arcana.core.ui.util.cardCountText
+import com.arcana.core.ui.util.labelRes
 import java.text.DateFormat
 import java.util.Date
 
@@ -67,7 +68,7 @@ fun JournalScreen(
             ExtendedFloatingActionButton(
                 onClick = onLogPhysicalReading,
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Log a reading") },
+                text = { Text(stringResource(R.string.journal_log_reading)) },
             )
         },
     ) { padding ->
@@ -90,7 +91,7 @@ fun JournalScreen(
                         modifier = Modifier.padding(top = 4.dp),
                     )
                     Text(
-                        "Or tap the button below to log a physical reading.",
+                        stringResource(R.string.journal_empty_log_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp),
@@ -103,15 +104,15 @@ fun JournalScreen(
         pendingDelete?.let { reading ->
             AlertDialog(
                 onDismissRequest = { pendingDelete = null },
-                title = { Text("Delete this reading?") },
-                text = { Text("${reading.spreadName}, ${formatDate(reading.timestampEpochMs)}. The cards, the reading and your notes are removed. This cannot be undone.") },
+                title = { Text(stringResource(R.string.journal_delete_title)) },
+                text = { Text(stringResource(R.string.journal_delete_message, reading.spreadName, formatDate(reading.timestampEpochMs))) },
                 confirmButton = {
                     TextButton(onClick = {
                         viewModel.deleteReading(reading.id)
                         pendingDelete = null
-                    }) { Text("Delete") }
+                    }) { Text(stringResource(R.string.journal_delete_confirm)) }
                 },
-                dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text("Keep") } },
+                dismissButton = { TextButton(onClick = { pendingDelete = null }) { Text(stringResource(R.string.journal_keep)) } },
             )
         }
 
@@ -176,14 +177,14 @@ private fun JournalEntry(
                     )
                 }
                 Text(
-                    cardCount(reading.drawnCards.size),
+                    cardCountText(reading.drawnCards.size),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete this reading")
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.journal_delete_desc))
             }
         }
     }
@@ -191,9 +192,9 @@ private fun JournalEntry(
 
 @Composable
 private fun KindBadge(kind: ReadingKind) {
-    val (icon, label, container) = when (kind) {
-        ReadingKind.DIGITAL -> Triple(Icons.Default.AutoAwesome, "Digital", MaterialTheme.colorScheme.primaryContainer)
-        ReadingKind.PHYSICAL -> Triple(Icons.Default.Edit, "Physical", MaterialTheme.colorScheme.tertiaryContainer)
+    val (icon, container) = when (kind) {
+        ReadingKind.DIGITAL -> Icons.Default.AutoAwesome to MaterialTheme.colorScheme.primaryContainer
+        ReadingKind.PHYSICAL -> Icons.Default.Edit to MaterialTheme.colorScheme.tertiaryContainer
     }
     val onContainer = when (kind) {
         ReadingKind.DIGITAL -> MaterialTheme.colorScheme.onPrimaryContainer
@@ -207,7 +208,7 @@ private fun KindBadge(kind: ReadingKind) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = onContainer, modifier = Modifier.padding(end = 4.dp).size(14.dp))
-        Text(label, style = MaterialTheme.typography.labelSmall, color = onContainer, maxLines = 1, softWrap = false)
+        Text(stringResource(kind.labelRes()), style = MaterialTheme.typography.labelSmall, color = onContainer, maxLines = 1, softWrap = false)
     }
 }
 

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="claude_error_no_api_key">Add your Anthropic API key in Settings to use Claude.</string>
+    <string name="claude_status_asking">Asking Claude</string>
+    <string name="claude_error_reported">Claude reported an error.</string>
+    <string name="claude_error_bad_key">Anthropic did not accept the API key. Check it in Settings.</string>
+    <string name="claude_error_unknown_model">Anthropic does not know that model. Pick another in Settings.</string>
+    <string name="claude_error_rate_limit">Anthropic\'s rate limit was hit. Try again in a moment.</string>
+    <string name="claude_error_answered">Claude answered %1$d: %2$s</string>
+    <string name="claude_error_no_connection">No connection to Claude: %1$s</string>
+    <string name="claude_error_connection_closed">The connection to Claude closed unexpectedly.</string>
+
+    <string name="local_error_no_model">No reading model is installed. Get one in Settings.</string>
+    <string name="local_status_waking">Waking the model</string>
+    <string name="local_status_reading_cards">Reading the cards</string>
+    <string name="local_error_too_large">This spread is too large for the on-device model.</string>
+    <string name="local_error_stopped">The on-device model stopped unexpectedly.</string>
+
+    <string name="llama_error_needs_arm64">The on-device model needs a 64-bit ARM phone.</string>
+    <string name="llama_error_engine_start">The reading engine could not start on this phone\'s processor.</string>
+    <string name="llama_error_load_model">The model file could not be loaded. It may be damaged or of a kind this version cannot run.</string>
+    <string name="llama_error_prompt">The model could not read the prompt (%1$d).</string>
+    <string name="llama_error_reading">The model failed while reading (%1$d).</string>
+    <string name="llama_error_grammar">The reply rules did not parse.</string>
+
+    <string name="model_error_open_file">Could not open that file.</string>
+    <string name="model_error_not_gguf">That is not a GGUF model file.</string>
+    <string name="model_error_save">Could not save the model.</string>
+    <string name="model_error_no_space">Not enough free space for that file.</string>
+    <string name="model_error_import_failed">Import failed: %1$s</string>
+    <string name="model_error_move">Could not move the downloaded file into place.</string>
+    <string name="model_error_needs_space">Needs %1$d MB free; the phone has %2$d MB.</string>
+    <string name="model_error_resume">The download could not be resumed.</string>
+    <string name="model_error_server_code">The download server answered %1$d.</string>
+    <string name="model_error_empty_body">The download server sent nothing.</string>
+    <string name="model_error_connection_dropped">The connection dropped.</string>
+    <string name="model_error_no_source">No download source is set for this model.</string>
+    <string name="model_error_disk_full">The phone ran out of space. Free some and try again.</string>
+    <string name="model_error_damaged">The file arrived damaged. Try again.</string>
+    <string name="model_error_no_connection">No connection. It will carry on from where it stopped.</string>
+    <string name="model_error_connection_lost">The connection dropped. It will carry on from where it stopped.</string>
+
+    <string name="model_download_channel_name">Model downloads</string>
+    <string name="model_download_title">Downloading the reading model</string>
+    <string name="model_download_checking">Checking the file</string>
+    <string name="model_download_progress">%1$d of %2$d MB</string>
+
+    <string name="model_quick_title">Quick</string>
+    <string name="model_quick_summary">The fastest: three cards in about 25 seconds. Short, clear readings.</string>
+    <string name="model_quick_credit">LFM2.5 1.2B by Liquid AI, LFM Open License</string>
+    <string name="model_balanced_title">Balanced</string>
+    <string name="model_balanced_summary">Warmer readings that stay closer to your question, in about 35 seconds. The one to start with.</string>
+    <string name="model_balanced_credit">Gemma 3 1B by Google, Gemma Terms of Use</string>
+    <string name="model_thorough_title">Thorough</string>
+    <string name="model_thorough_summary">The most thoughtful readings, in about 45 seconds. Best on a recent phone.</string>
+    <string name="model_thorough_credit">Qwen3.5 2B by Alibaba, Apache 2.0</string>
+    <string name="model_old_small_title">Small (older)</string>
+    <string name="model_old_small_summary">From an earlier version of Arcana. Quick writes better readings in the same time.</string>
+    <string name="model_old_small_credit">Qwen 2.5 0.5B by Alibaba, Apache 2.0</string>
+    <string name="model_old_medium_title">Medium (older)</string>
+    <string name="model_old_medium_summary">From an earlier version of Arcana. Balanced is quicker, smaller and writes better readings.</string>
+    <string name="model_old_medium_credit">Qwen 2.5 1.5B by Alibaba, Apache 2.0</string>
+    <string name="model_imported_summary">A GGUF chat model you supplied.</string>
+    <string name="model_imported_credit">Imported file</string>
+    <string name="prompt_summary_heading">## Summary</string>
+</resources>

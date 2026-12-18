@@ -1,5 +1,8 @@
 package com.arcana.app.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -12,6 +15,7 @@ import com.arcana.feature.journal.JournalDetailScreen
 import com.arcana.feature.journal.LogPhysicalReadingScreen
 import com.arcana.feature.library.CardDetailScreen
 import com.arcana.feature.settings.BackupScreen
+import com.arcana.feature.settings.LanguageScreen
 import com.arcana.feature.settings.EditDeckScreen
 import com.arcana.feature.settings.ManageDecksScreen
 import com.arcana.feature.spreads.CustomSpreadEditorScreen
@@ -28,6 +32,10 @@ fun ArcanaNavHost(
         navController = navController,
         startDestination = Routes.MAIN,
         modifier = modifier,
+        enterTransition = { fadeIn(animationSpec = tween(350)) },
+        exitTransition = { fadeOut(animationSpec = tween(350)) },
+        popEnterTransition = { fadeIn(animationSpec = tween(350)) },
+        popExitTransition = { fadeOut(animationSpec = tween(350)) },
     ) {
         composable(Routes.MAIN) {
             MainTabsScreen(
@@ -37,9 +45,13 @@ fun ArcanaNavHost(
                 onLogPhysicalReading = { navController.navigate(Routes.LOG_PHYSICAL_PICKER) },
                 onCreateCustomSpread = { navController.navigate(Routes.CUSTOM_SPREAD_NEW) },
                 onEditCustomSpread = { id -> navController.navigate(Routes.customSpreadEdit(id)) },
+                onDisplayLanguage = { navController.navigate(Routes.LANGUAGE) },
                 onManageDecks = { navController.navigate(Routes.MANAGE_DECKS) },
                 onBackupRestore = { navController.navigate(Routes.BACKUP) },
             )
+        }
+        composable(Routes.LANGUAGE) {
+            LanguageScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.BACKUP) {
             BackupScreen(onBack = { navController.popBackStack() })

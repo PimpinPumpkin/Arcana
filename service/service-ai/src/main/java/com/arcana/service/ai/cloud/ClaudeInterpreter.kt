@@ -1,10 +1,12 @@
 package com.arcana.service.ai.cloud
 
+import android.content.Context
 import com.arcana.core.domain.model.AiBackendType
 import com.arcana.core.domain.repository.SettingsRepository
 import com.arcana.service.ai.InterpretationChunk
 import com.arcana.service.ai.InterpretationRequest
 import com.arcana.service.ai.PromptBuilder
+import com.arcana.service.ai.R
 import com.arcana.service.ai.TarotInterpreter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -24,6 +26,7 @@ import okhttp3.sse.EventSource
 import okhttp3.sse.EventSourceListener
 import okhttp3.sse.EventSources
 import java.util.concurrent.TimeUnit
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,15 +36,22 @@ import javax.inject.Singleton
  */
 @Singleton
 class ClaudeInterpreter @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val settingsRepository: SettingsRepository,
 ) : TarotInterpreter {
 
     override val type = AiBackendType.CLAUDE_API
     override val isAvailable: Boolean = true
 
+    // The first token can take a while: no overall call limit, 120s between reads and 40s to
+    // connect or write. A pooled connection may be closed by the server while idle, which ends
+    // the stream early; retryOnConnectionFailure retries on a freshly opened one.
     private val client = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
+        .connectTimeout(40, TimeUnit.SECONDS)
+        .writeTimeout(40, TimeUnit.SECONDS)
         .readTimeout(120, TimeUnit.SECONDS)
+        .callTimeout(0, TimeUnit.SECONDS)
+        .retryOnConnectionFailure(true)
         .build()
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
@@ -49,22 +59,27 @@ class ClaudeInterpreter @Inject constructor(
     override fun interpret(request: InterpretationRequest): Flow<InterpretationChunk> = flow {
         val ai = settingsRepository.ai.first()
         if (ai.claudeApiKey.isBlank()) {
-            emit(InterpretationChunk.Error("Add your Anthropic API key in Settings to use Claude."))
+            emit(InterpretationChunk.Error(context.getString(R.string.claude_error_no_api_key)))
             return@flow
         }
-        emit(InterpretationChunk.Status("Asking Claude"))
+        emit(InterpretationChunk.Status(context.getString(R.string.claude_status_asking)))
 
+        val language = PromptBuilder.responseLanguage(context)
         val body = ClaudeMessagesRequest(
             model = ai.claudeModelId.ifBlank { ClaudeModels.DEFAULT },
             max_tokens = 1500,
-            system = PromptBuilder.system(request.tone),
-            messages = listOf(ClaudeMessage(role = "user", content = PromptBuilder.user(request))),
+            system = PromptBuilder.system(
+                tone = request.tone,
+                language = language,
+                summaryHeading = context.getString(R.string.prompt_summary_heading),
+            ),
+            messages = listOf(ClaudeMessage(role = "user", content = PromptBuilder.user(request, language))),
         )
         val httpRequest = Request.Builder()
             .url("https://api.anthropic.com/v1/messages")
             .addHeader("x-api-key", ai.claudeApiKey)
             .addHeader("anthropic-version", "2023-06-01")
-            .addHeader("accept", "text/event-stream")
+            .addHeader("Accept", "text/event-stream")
             .post(json.encodeToString(ClaudeMessagesRequest.serializer(), body).toRequestBody(JSON_MEDIA))
             .build()
 
@@ -82,7 +97,7 @@ class ClaudeInterpreter @Inject constructor(
                         close()
                     }
                     "error" -> {
-                        trySend(InterpretationChunk.Error(event.error?.message ?: "Claude reported an error."))
+                        trySend(InterpretationChunk.Error(event.error?.message ?: context.getString(R.string.claude_error_reported)))
                         close()
                     }
                 }
@@ -91,12 +106,12 @@ class ClaudeInterpreter @Inject constructor(
             override fun onFailure(eventSource: EventSource, t: Throwable?, response: Response?) {
                 val detail = runCatching { response?.body?.string() }.getOrNull()
                 val message = when {
-                    response?.code == 401 -> "Anthropic did not accept the API key. Check it in Settings."
-                    response?.code == 404 -> "Anthropic does not know that model. Pick another in Settings."
-                    response?.code == 429 -> "Anthropic's rate limit was hit. Try again in a moment."
-                    response != null -> "Claude answered ${response.code}: ${detail ?: response.message}"
-                    t != null -> "No connection to Claude: ${t.message ?: t::class.java.simpleName}"
-                    else -> "The connection to Claude closed unexpectedly."
+                    response?.code == 401 -> context.getString(R.string.claude_error_bad_key)
+                    response?.code == 404 -> context.getString(R.string.claude_error_unknown_model)
+                    response?.code == 429 -> context.getString(R.string.claude_error_rate_limit)
+                    response != null -> context.getString(R.string.claude_error_answered, response.code, detail ?: response.message)
+                    t != null -> context.getString(R.string.claude_error_no_connection, t.message ?: t::class.java.simpleName)
+                    else -> context.getString(R.string.claude_error_connection_closed)
                 }
                 trySend(InterpretationChunk.Error(message, t))
                 close()

@@ -43,7 +43,7 @@ class ModelDownloadService : LifecycleService() {
         if (started) return START_NOT_STICKY
         started = true
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, "Model downloads", NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) },
+            NotificationChannel(CHANNEL, applicationContext.getString(R.string.model_download_channel_name), NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) },
         )
         try {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, build(null, null), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
@@ -78,8 +78,8 @@ class ModelDownloadService : LifecycleService() {
                 if (active.isEmpty()) return@collectLatest
                 val done = running.sumOf { it.doneBytes }
                 val total = running.sumOf { it.totalBytes }
-                val notification = if (running.isEmpty()) build("Checking the file", null)
-                else build("${done / MB} of ${total / MB} MB", if (total > 0) done.toFloat() / total else null)
+                val notification = if (running.isEmpty()) build(applicationContext.getString(R.string.model_download_checking), null)
+                else build(applicationContext.getString(R.string.model_download_progress, done / MB, total / MB), if (total > 0) done.toFloat() / total else null)
                 getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification)
             }
         }
@@ -109,7 +109,7 @@ class ModelDownloadService : LifecycleService() {
         }
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_arcana)
-            .setContentTitle("Downloading the reading model")
+            .setContentTitle(applicationContext.getString(R.string.model_download_title))
             .setContentText(text)
             .setProgress(1000, ((fraction ?: 0f) * 1000).toInt(), fraction == null)
             .setContentIntent(open)

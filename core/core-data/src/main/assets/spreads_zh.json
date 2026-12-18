@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "spreads": [
+    {
+      "id": "one_card",
+      "name": "每日一牌",
+      "description": "抽取一张牌，确定当日基调，回应简单问题，或用于日常自省。",
+      "difficulty": "BEGINNER",
+      "layout": "LINEAR",
+      "positions": [
+        {
+          "index": 1,
+          "label": "今日",
+          "meaning": "当下的能量与提示。",
+          "x": 0.5,
+          "y": 0.5,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "three_card_ppf",
+      "name": "过去 · 现在 · 未来",
+      "description": "经典三牌阵，沿时间脉络梳理事件发展。",
+      "difficulty": "BEGINNER",
+      "layout": "LINEAR",
+      "positions": [
+        {
+          "index": 1,
+          "label": "过去",
+          "meaning": "形成当下局面的原因与基础。",
+          "x": 0.2,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 2,
+          "label": "现在",
+          "meaning": "你当前所处的位置与状态。",
+          "x": 0.5,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 3,
+          "label": "未来",
+          "meaning": "若维持现有趋势，事件可能的走向。",
+          "x": 0.8,
+          "y": 0.5,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "three_card_sao",
+      "name": "处境 · 行动 · 结果",
+      "description": "实用三牌阵，适合用于决策与应对两难。",
+      "difficulty": "BEGINNER",
+      "layout": "LINEAR",
+      "positions": [
+        {
+          "index": 1,
+          "label": "处境",
+          "meaning": "眼前问题的实际情况。",
+          "x": 0.2,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 2,
+          "label": "行动",
+          "meaning": "当前建议采取的行动。",
+          "x": 0.5,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 3,
+          "label": "结果",
+          "meaning": "采取该行动后的走向。",
+          "x": 0.8,
+          "y": 0.5,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "three_card_mbs",
+      "name": "身心灵",
+      "description": "用于觉察自身状态，适合日常记录与内在核对。",
+      "difficulty": "BEGINNER",
+      "layout": "LINEAR",
+      "positions": [
+        {
+          "index": 1,
+          "label": "心智",
+          "meaning": "当下思绪中最集中的念头。",
+          "x": 0.2,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 2,
+          "label": "身体",
+          "meaning": "身体正在承受或发出的信号。",
+          "x": 0.5,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 3,
+          "label": "灵魂",
+          "meaning": "内在深处真正追求的方向。",
+          "x": 0.8,
+          "y": 0.5,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "horseshoe",
+      "name": "马蹄铁牌阵",
+      "description": "七张牌排成弧形，呈现处境、影响因素与后续走向。",
+      "difficulty": "INTERMEDIATE",
+      "layout": "HORSESHOE",
+      "positions": [
+        {
+          "index": 1,
+          "label": "过去",
+          "meaning": "促成当前局面的背景。",
+          "x": 0.15,
+          "y": 0.84,
+          "rotation": 0
+        },
+        {
+          "index": 2,
+          "label": "现在",
+          "meaning": "当前的处境。",
+          "x": 0.15,
+          "y": 0.52,
+          "rotation": 0
+        },
+        {
+          "index": 3,
+          "label": "隐藏影响",
+          "meaning": "在表面之下发挥作用的因素。",
+          "x": 0.15,
+          "y": 0.2,
+          "rotation": 0
+        },
+        {
+          "index": 4,
+          "label": "阻碍",
+          "meaning": "当前遇到的阻力。",
+          "x": 0.5,
+          "y": 0.12,
+          "rotation": 0
+        },
+        {
+          "index": 5,
+          "label": "外部影响",
+          "meaning": "他人或环境对事件的影响。",
+          "x": 0.85,
+          "y": 0.2,
+          "rotation": 0
+        },
+        {
+          "index": 6,
+          "label": "建议",
+          "meaning": "牌面给出的行动参考。",
+          "x": 0.85,
+          "y": 0.52,
+          "rotation": 0
+        },
+        {
+          "index": 7,
+          "label": "可能结果",
+          "meaning": "沿当前路径发展的走向。",
+          "x": 0.85,
+          "y": 0.84,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "celtic_cross",
+      "name": "凯尔特十字",
+      "description": "详尽的传统十牌阵，用于梳理当前处境、各方影响与后续走向。",
+      "difficulty": "ADVANCED",
+      "layout": "CELTIC_CROSS",
+      "positions": [
+        {
+          "index": 1,
+          "label": "核心",
+          "meaning": "当前局面的关键。",
+          "x": 0.384,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 2,
+          "label": "阻碍",
+          "meaning": "构成挑战或对立的力量。",
+          "x": 0.384,
+          "y": 0.5,
+          "rotation": 90
+        },
+        {
+          "index": 3,
+          "label": "根基",
+          "meaning": "隐藏在背后的起因与基础。",
+          "x": 0.384,
+          "y": 0.74,
+          "rotation": 0
+        },
+        {
+          "index": 4,
+          "label": "过去",
+          "meaning": "刚刚过去的阶段。",
+          "x": 0.12,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 5,
+          "label": "冠冕",
+          "meaning": "当下的意识目标或预期。",
+          "x": 0.384,
+          "y": 0.26,
+          "rotation": 0
+        },
+        {
+          "index": 6,
+          "label": "近期未来",
+          "meaning": "即将发生的变化。",
+          "x": 0.648,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 7,
+          "label": "自我",
+          "meaning": "你在此事中的立场与态度。",
+          "x": 0.88,
+          "y": 0.86,
+          "rotation": 0
+        },
+        {
+          "index": 8,
+          "label": "环境",
+          "meaning": "周围人和环境带来的影响。",
+          "x": 0.88,
+          "y": 0.62,
+          "rotation": 0
+        },
+        {
+          "index": 9,
+          "label": "希望与恐惧",
+          "meaning": "内心的期待与隐忧。",
+          "x": 0.88,
+          "y": 0.38,
+          "rotation": 0
+        },
+        {
+          "index": 10,
+          "label": "结果",
+          "meaning": "事情最终的走向。",
+          "x": 0.88,
+          "y": 0.14,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "relationship_5",
+      "name": "关系牌阵",
+      "description": "五张牌，分析你与他人之间的相处模式与张力。",
+      "difficulty": "INTERMEDIATE",
+      "layout": "CUSTOM",
+      "positions": [
+        {
+          "index": 1,
+          "label": "你",
+          "meaning": "你在这段关系中的状态。",
+          "x": 0.2,
+          "y": 0.65,
+          "rotation": 0
+        },
+        {
+          "index": 2,
+          "label": "对方",
+          "meaning": "对方在这段关系中的状态。",
+          "x": 0.8,
+          "y": 0.65,
+          "rotation": 0
+        },
+        {
+          "index": 3,
+          "label": "联结",
+          "meaning": "双方关系的现状。",
+          "x": 0.5,
+          "y": 0.65,
+          "rotation": 0
+        },
+        {
+          "index": 4,
+          "label": "优势",
+          "meaning": "关系中健康且值得维持的部分。",
+          "x": 0.35,
+          "y": 0.3,
+          "rotation": 0
+        },
+        {
+          "index": 5,
+          "label": "需要留意",
+          "meaning": "需要更多关注或坦诚沟通的地方。",
+          "x": 0.65,
+          "y": 0.3,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": "year_ahead",
+      "name": "年度运势",
+      "description": "十二张牌排成圆轮，对应未来一年的每个月。",
+      "difficulty": "ADVANCED",
+      "layout": "YEAR_WHEEL",
+      "positions": [
+        {
+          "index": 1,
+          "label": "第 1 月",
+          "meaning": "开端之月的主题。",
+          "x": 0.5,
+          "y": 0.06,
+          "rotation": 0
+        },
+        {
+          "index": 2,
+          "label": "第 2 月",
+          "meaning": "第二个月的能量走向。",
+          "x": 0.8,
+          "y": 0.1,
+          "rotation": 0
+        },
+        {
+          "index": 3,
+          "label": "第 3 月",
+          "meaning": "第三个月的新契机。",
+          "x": 0.88,
+          "y": 0.3,
+          "rotation": 0
+        },
+        {
+          "index": 4,
+          "label": "第 4 月",
+          "meaning": "第四个月的处境。",
+          "x": 0.88,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 5,
+          "label": "第 5 月",
+          "meaning": "第五个月的课题。",
+          "x": 0.88,
+          "y": 0.7,
+          "rotation": 0
+        },
+        {
+          "index": 6,
+          "label": "第 6 月",
+          "meaning": "年中节点与关注重点。",
+          "x": 0.8,
+          "y": 0.9,
+          "rotation": 0
+        },
+        {
+          "index": 7,
+          "label": "第 7 月",
+          "meaning": "第七个月的转折。",
+          "x": 0.5,
+          "y": 0.94,
+          "rotation": 0
+        },
+        {
+          "index": 8,
+          "label": "第 8 月",
+          "meaning": "第八个月带来的收获。",
+          "x": 0.2,
+          "y": 0.9,
+          "rotation": 0
+        },
+        {
+          "index": 9,
+          "label": "第 9 月",
+          "meaning": "第九个月的沉淀。",
+          "x": 0.12,
+          "y": 0.7,
+          "rotation": 0
+        },
+        {
+          "index": 10,
+          "label": "第 10 月",
+          "meaning": "第十个月的成果。",
+          "x": 0.12,
+          "y": 0.5,
+          "rotation": 0
+        },
+        {
+          "index": 11,
+          "label": "第 11 月",
+          "meaning": "第十一个月的复盘与反思。",
+          "x": 0.12,
+          "y": 0.3,
+          "rotation": 0
+        },
+        {
+          "index": 12,
+          "label": "第 12 月",
+          "meaning": "收尾之月的总结与祝愿。",
+          "x": 0.2,
+          "y": 0.1,
+          "rotation": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="suit_wands">Wands</string>
+    <string name="suit_cups">Cups</string>
+    <string name="suit_swords">Swords</string>
+    <string name="suit_pentacles">Pentacles</string>
+
+    <string name="element_fire">Fire</string>
+    <string name="element_water">Water</string>
+    <string name="element_air">Air</string>
+    <string name="element_earth">Earth</string>
+    <string name="element_spirit">Spirit</string>
+
+    <string name="rank_ace">Ace</string>
+    <string name="rank_two">Two</string>
+    <string name="rank_three">Three</string>
+    <string name="rank_four">Four</string>
+    <string name="rank_five">Five</string>
+    <string name="rank_six">Six</string>
+    <string name="rank_seven">Seven</string>
+    <string name="rank_eight">Eight</string>
+    <string name="rank_nine">Nine</string>
+    <string name="rank_ten">Ten</string>
+    <string name="rank_page">Page</string>
+    <string name="rank_knight">Knight</string>
+    <string name="rank_queen">Queen</string>
+    <string name="rank_king">King</string>
+
+    <string name="difficulty_beginner">Beginner</string>
+    <string name="difficulty_intermediate">Intermediate</string>
+    <string name="difficulty_advanced">Advanced</string>
+
+    <string name="reading_kind_digital">Digital pull</string>
+    <string name="reading_kind_physical">Physical reading</string>
+
+    <string name="arcana_minor_label">%1$s of %2$s</string>
+
+    <string name="tarot_card_reversed">Reversed</string>
+    <string name="zoomable_close">Close</string>
+
+    <plurals name="card_count">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
+</resources>

@@ -33,6 +33,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -58,10 +60,10 @@ fun BackupScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Backup & restore") },
+                title = { Text(stringResource(R.string.backup_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.settings_back))
                     }
                 },
             )
@@ -74,15 +76,15 @@ fun BackupScreen(
         ) {
             item {
                 Text(
-                    "Save your custom spreads and journal readings to one file you can keep or move to another phone. Imported decks are not in it: each has its own ZIP export under Manage decks.",
+                    stringResource(R.string.backup_intro),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             item {
                 ActionCard(
-                    title = "Export to a file",
-                    description = "One .json file with every custom spread and every saved reading.",
+                    title = stringResource(R.string.backup_export_title),
+                    description = stringResource(R.string.backup_export_desc),
                     icon = Icons.Default.FileDownload,
                     busy = state.isExporting,
                     onClick = { exportLauncher.launch(viewModel.suggestedFileName()) },
@@ -90,8 +92,8 @@ fun BackupScreen(
             }
             item {
                 ActionCard(
-                    title = "Import from a file",
-                    description = "Reads a file exported from here and merges it into the journal. A spread or reading that is already here is replaced by the one in the file.",
+                    title = stringResource(R.string.backup_import_title),
+                    description = stringResource(R.string.backup_import_desc),
                     icon = Icons.Default.FileUpload,
                     busy = state.isImporting,
                     onClick = { importLauncher.launch(arrayOf("application/json", "*/*")) },
@@ -102,14 +104,14 @@ fun BackupScreen(
         state.lastExportTo?.let { uri ->
             AlertDialog(
                 onDismissRequest = viewModel::dismissExportResult,
-                title = { Text("Backup saved") },
+                title = { Text(stringResource(R.string.backup_saved_title)) },
                 text = {
                     Text(
-                        "Saved to ${uri.lastPathSegment ?: uri}. Keep a copy somewhere other than this phone.",
+                        stringResource(R.string.backup_saved_message, uri.lastPathSegment ?: uri),
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = viewModel::dismissExportResult) { Text("Done") }
+                    TextButton(onClick = viewModel::dismissExportResult) { Text(stringResource(R.string.settings_action_done)) }
                 },
             )
         }
@@ -119,24 +121,24 @@ fun BackupScreen(
                 is BackupRepository.ImportResult.Success -> {
                     AlertDialog(
                         onDismissRequest = viewModel::dismissResult,
-                        title = { Text("Imported") },
+                        title = { Text(stringResource(R.string.backup_imported_title)) },
                         text = {
-                            Text(
-                                "Imported ${result.customSpreads} custom spread${if (result.customSpreads == 1) "" else "s"} and ${result.readings} saved reading${if (result.readings == 1) "" else "s"}.",
-                            )
+                            val spreads = pluralStringResource(R.plurals.backup_imported_spreads, result.customSpreads, result.customSpreads)
+                            val readings = pluralStringResource(R.plurals.backup_imported_readings, result.readings, result.readings)
+                            Text(stringResource(R.string.backup_imported_message, spreads, readings))
                         },
                         confirmButton = {
-                            TextButton(onClick = viewModel::dismissResult) { Text("Done") }
+                            TextButton(onClick = viewModel::dismissResult) { Text(stringResource(R.string.settings_action_done)) }
                         },
                     )
                 }
                 is BackupRepository.ImportResult.Failed -> {
                     AlertDialog(
                         onDismissRequest = viewModel::dismissResult,
-                        title = { Text("Import failed") },
+                        title = { Text(stringResource(R.string.settings_import_failed)) },
                         text = { Text(result.message) },
                         confirmButton = {
-                            TextButton(onClick = viewModel::dismissResult) { Text("OK") }
+                            TextButton(onClick = viewModel::dismissResult) { Text(stringResource(R.string.settings_action_ok)) }
                         },
                     )
                 }
@@ -146,10 +148,10 @@ fun BackupScreen(
         state.errorMessage?.let { msg ->
             AlertDialog(
                 onDismissRequest = viewModel::dismissError,
-                title = { Text("Something went wrong") },
+                title = { Text(stringResource(R.string.backup_error_title)) },
                 text = { Text(msg) },
                 confirmButton = {
-                    TextButton(onClick = viewModel::dismissError) { Text("OK") }
+                    TextButton(onClick = viewModel::dismissError) { Text(stringResource(R.string.settings_action_ok)) }
                 },
             )
         }
