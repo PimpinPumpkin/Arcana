@@ -1,3 +1,4 @@
+
 package com.arcana.app
 
 import android.app.Application
@@ -10,8 +11,8 @@ import dagger.hilt.android.HiltAndroidApp
 @HiltAndroidApp
 class ArcanaApp : Application() {
 
-    // Before Android 13 the in-app language only reaches contexts wrapped in attachBaseContext:
-    // the Activity one covers UI strings, this one covers @ApplicationContext (services, VMs).
+    // Keep the original system context so resources can be refreshed
+    // after an in-app language change on Android 12 and below.
     private var systemBase: Context? = null
     private var localizedResources: Resources? = null
     private var resourcesVersion = -1
@@ -21,15 +22,22 @@ class ArcanaApp : Application() {
         super.attachBaseContext(AppLanguage.wrap(base))
     }
 
-    /** Follows an in-app language change without restarting the process (Android 12 and older). */
+    /**
+     * Refresh localized resources after an in-app language change.
+     */
     override fun getResources(): Resources {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return super.getResources()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return super.getResources()
+        }
+
         val base = systemBase ?: return super.getResources()
         val version = AppLanguage.languageVersion.value
+
         if (version != resourcesVersion) {
             resourcesVersion = version
             localizedResources = AppLanguage.wrap(base).resources
         }
+
         return localizedResources ?: super.getResources()
     }
 }

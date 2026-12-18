@@ -1,3 +1,4 @@
+
 package com.arcana.core.data.util
 
 import android.app.Activity
@@ -29,19 +30,26 @@ object AppLanguage {
     /** Rises after the in-app language changes, so cached language-specific data reloads. */
     val languageVersion: StateFlow<Int> = _languageVersion.asStateFlow()
 
+    /**
+     * Android 13+: LocaleManager is the source of truth.
+     * Android 12 and below: use SharedPreferences.
+     */
     fun get(context: Context): String {
-        val stored = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val manager = context.getSystemService(LocaleManager::class.java)
+            return manager?.applicationLocales?.toLanguageTags()
+                ?.takeIf { it.isNotBlank() }
+                ?: SYSTEM
+        }
+
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_TAG, SYSTEM)
             .orEmpty()
-        return stored.ifBlank { SYSTEM }
+            .ifBlank { SYSTEM }
     }
 
     fun set(context: Context, tag: String) {
         val normalized = tag.trim()
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_TAG, normalized)
-            .apply()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val manager = context.getSystemService(LocaleManager::class.java)
@@ -51,19 +59,37 @@ object AppLanguage {
                 LocaleList.forLanguageTags(normalized)
             }
         } else {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_TAG, normalized)
+                .apply()
+
             findActivity(context)?.recreate()
         }
+
         _languageVersion.value += 1
     }
 
     fun wrap(base: Context): Context {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return base
+        }
+
         val tag = get(base)
-        if (tag.isEmpty()) return base
-        val locale = Locale.forLanguageTag(tag)
-        Locale.setDefault(locale)
         val config = Configuration(base.resources.configuration)
-        config.setLocales(LocaleList(locale))
+
+        val locale = if (tag.isNotEmpty()) {
+            Locale.forLanguageTag(tag)
+        } else {
+            config.locales[0]
+        }
+
+        Locale.setDefault(locale)
+
+        if (tag.isNotEmpty()) {
+            config.setLocales(LocaleList(locale))
+        }
+
         return base.createConfigurationContext(config)
     }
 
@@ -72,6 +98,7 @@ object AppLanguage {
         if (tag.isNotEmpty()) {
             return Locale.forLanguageTag(tag).language
         }
+
         return context.resources.configuration.locales[0].language
     }
 
